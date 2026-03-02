@@ -1,75 +1,20 @@
-# Hermes Project Context
+## Performance Target
 
-## Current Version
-v0.1 (Core Engine Development)
+Press stop → text pasted in under 5 seconds for short recordings (<20s).
 
-## Platform
-Windows only
+## Failure Policy
 
-## Scope Constraints
-- English only
-- Auto-paste after transcription
-- Clipboard fallback
-- Global hotkey toggle
-- Background-service design
-- Modular architecture
+If transcription fails:
+- Retry once
+- Play error sound
+- Return to IDLE
 
-## Folder Structure
+## Interaction Model
 
-hermes/
-│
-├── hermes/
-│   ├── __init__.py
-│   ├── app.py
-│   ├── audio.py
-│   ├── transcriber.py
-│   ├── hotkeys.py
-│   └── ui.py
-│
-├── docs/
-│   ├── setup.md
-│   ├── architecture.md
-│   ├── roadmap.md
-│   └── devlog.md
-│
-├── tests/
-│
-├── main.py
-├── requirements.txt
-└── PROJECT_CONTEXT.md
+- Toggle recording (press once to start, press again to stop)
+- No press-and-hold
+- No live transcription in v0.1
 
-## Architecture Summary
+## Sound Design
 
-State Machine:
-IDLE → RECORDING → PROCESSING → IDLE
-
-audio.py:
-- Records audio using sounddevice
-- Returns numpy buffer
-
-transcriber.py:
-- Uses faster-whisper
-- Language fixed to English
-
-app.py:
-- Orchestrates state transitions
-- Handles clipboard + auto-paste
-
-hotkeys.py:
-- Listens for global key
-- Triggers state toggle
-
-ui.py:
-- Dot indicator (future stage)
-
-## Active Branch
-feature/core-engine
-
-## Current Focus
-Build stable audio capture + transcription engine (console only)
-
-## Non-Goals (for now)
-- Cross-platform
-- Multi-language
-- Plugin system
-- Docker
+Custom sci-fi themed sound effects.
