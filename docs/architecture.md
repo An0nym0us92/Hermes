@@ -1,46 +1,56 @@
 # Hermes Architecture
 
-Hermes is a modular voice-to-text system.
+Hermes is a Windows-based voice-to-text system.
 
-Core Philosophy:
-- Separation of concerns
+Version 0.1 Scope:
+- Windows only
+- English transcription only
+- Auto-paste after transcription
+- Copy to clipboard as fallback
+- Global hotkey toggle
+- Idle → Recording → Processing → Idle state machine
+
+## Core Philosophy
+
+- Modular design
 - Clear state transitions
-- No UI logic inside core engine
-- Event-driven design
-
-## Planned Structure
-
-hermes/
-    app.py            # Application orchestrator
-    audio.py          # Audio recording engine
-    transcriber.py    # Whisper integration
-    ui.py             # User interface layer
-    hotkeys.py        # Global key listener
-
-main.py               # Entry point
+- No UI logic inside engine
+- Thread-safe audio handling
+- Reproducible environment
 
 ## State Machine
 
-Idle → Recording → Processing → Idle
+IDLE
+  ↓ (hotkey)
+RECORDING
+  ↓ (hotkey)
+PROCESSING
+  ↓ (done)
+IDLE
 
-## Responsibilities
+## Module Responsibilities
 
 audio.py
 - Capture microphone input
-- Provide raw audio buffer
+- Manage audio buffer
 
 transcriber.py
-- Accept audio
-- Return transcription text
-
-ui.py
-- Display status
-- Show dot window
-- Display transcription
-
-app.py
-- Coordinate all modules
-- Manage lifecycle
+- Load Whisper model
+- Perform transcription
+- Return plain text
 
 hotkeys.py
-- Detect global toggle key
+- Detect global key press
+- Trigger recording toggle
+
+ui.py
+- Optional visual indicator (dot)
+- Show status colors
+
+app.py
+- Central coordinator
+- Manage state transitions
+- Handle paste + clipboard logic
+
+main.py
+- Entry point
