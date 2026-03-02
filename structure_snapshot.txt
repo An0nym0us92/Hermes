@@ -2,20 +2,46 @@ Folder PATH listing for volume GTA
 Volume serial number is 46FA-C408
 G:.
 ¦   .gitignore
+¦   config.json
 ¦   main.py
 ¦   PROJECT_CONTEXT.md
 ¦   README.md
 ¦   requirements.txt
 ¦   structure_snapshot.txt
 ¦   
++---assets
+¦       Screenshot 2026-03-03 015013.png
+¦       Screenshot 2026-03-03 015033.png
+¦       Screenshot 2026-03-03 015053.png
+¦       Screenshot 2026-03-03 015137.png
+¦       Screenshot 2026-03-03 015158.png
+¦       Screenshot 2026-03-03 020529.png
+¦       Screenshot 2026-03-03 020621.png
+¦       Screenshot 2026-03-03 020637.png
+¦       Screenshot 2026-03-03 020737.png
+¦       Screenshot 2026-03-03 020746.png
+¦       
 +---docs
 ¦       architecture.md
 ¦       roadmap.md
 ¦       setup.md
 ¦       
 +---hermes
-¦       __init__.py
-¦       
+¦   ¦   app.py
+¦   ¦   audio.py
+¦   ¦   cleanup.py
+¦   ¦   config.py
+¦   ¦   transcriber.py
+¦   ¦   __init__.py
+¦   ¦   
+¦   +---__pycache__
+¦           app.cpython-311.pyc
+¦           audio.cpython-311.pyc
+¦           cleanup.cpython-311.pyc
+¦           config.cpython-311.pyc
+¦           transcriber.cpython-311.pyc
+¦           __init__.cpython-311.pyc
+¦           
 +---tests
 +---venv
     ¦   pyvenv.cfg

@@ -3,14 +3,14 @@
 ## v0.1 – Core Engine + Minimal Modern UI (Windows Only)
 
 ENGINE
-- [ ] Whisper model preload at startup
-- [ ] Sequential transcription queue
-- [ ] Manual stop only
-- [ ] Auto-copy + auto-paste
-- [ ] Basic sentence cleanup
-- [ ] Retry-on-failure (1 retry)
-- [ ] Graceful shutdown handling
-- [ ] Config loader (JSON-based)
+- [x] Whisper model preload at startup
+- [x] Sequential transcription queue
+- [x] Manual stop only
+- [x] Auto-copy + auto-paste
+- [x] Basic sentence cleanup
+- [x] Retry-on-failure (1 retry)
+- [x] Graceful shutdown handling
+- [x] Config loader (JSON-based)
 
 UI (PySide6)
 - [ ] System tray integration
@@ -58,15 +58,9 @@ SOUND
 ## v0.4 – Advanced Capabilities
 
 - [ ] Streaming (live) transcription mode
-- [ ] Cross-platform support (Linux/macOS)
+- [ ] Cross-platform support
 - [ ] Local API endpoint
 - [ ] CLI mode
 - [ ] Persistent transcription history
 - [ ] Docker container support
 - [ ] Plugin architecture
-
----
-
-## Long-Term Vision
-
-Hermes evolves into a lightweight local voice infrastructure layer with modular AI integration.
