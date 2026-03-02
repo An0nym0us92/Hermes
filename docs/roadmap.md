@@ -1,24 +1,33 @@
 # Hermes Roadmap
 
-## v0.1 – Core Engine + Minimal UI (Windows Only)
+## v0.1 – Core Engine + Minimal Modern UI (Windows Only)
 
-- [ ] PySide6 UI foundation
-- [ ] System tray integration
-- [ ] Frameless mini pill window
-- [ ] Hover-to-expand pill behavior
-- [ ] Click-to-toggle recording
-- [ ] Amplitude-based fake waveform visualization
+ENGINE
 - [ ] Whisper model preload at startup
 - [ ] Sequential transcription queue
-- [ ] Manual stop only (no auto silence detection)
+- [ ] Manual stop only
 - [ ] Auto-copy + auto-paste
 - [ ] Basic sentence cleanup
-- [ ] Config loader (JSON-based)
 - [ ] Retry-on-failure (1 retry)
 - [ ] Graceful shutdown handling
-- [ ] Sci-fi subtle sound system
-- [ ] Sound toggle (enabled / silent)
+- [ ] Config loader (JSON-based)
+
+UI (PySide6)
+- [ ] System tray integration
+- [ ] Fixed modern dark settings panel
+- [ ] Frameless mini pill window
+- [ ] Pill appears only on recording or manual tray action
+- [ ] Pill remembers last position
+- [ ] Pulsing glow animation during processing
+- [ ] Amplitude-based visualizer during recording
+- [ ] 5-second fade-out animation
+- [ ] Dark theme styling
+
+SOUND
+- [ ] Subtle sci-fi sound system
+- [ ] Sound toggle (enabled/silent)
 - [ ] User sound theme support
+- [ ] Volume control
 
 ---
 
@@ -27,18 +36,19 @@
 - [ ] Config validation layer
 - [ ] Hotkey configurable via config
 - [ ] Microphone selection support
-- [ ] Minimal debug logging system
+- [ ] Minimal debug logging
 - [ ] Heuristic filler-word cleanup
 - [ ] Volume normalization option
-- [ ] Recording duration benchmarking
 - [ ] Long-recording chunked transcription
 - [ ] Performance monitoring utility
+- [ ] Light theme option
+- [ ] Pill position configuration UI
 
 ---
 
 ## v0.3 – Background Service Mode
 
-- [ ] True background service architecture
+- [ ] True background daemon architecture
 - [ ] Auto-start with Windows
 - [ ] Silent background mode
 - [ ] Resource watchdog system
