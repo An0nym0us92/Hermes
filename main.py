@@ -17,14 +17,20 @@ def main():
     print("Hermes ready.")
     print("Type 'r' to record, 's' to stop, 'q' to quit.")
 
-    while True:
-        cmd = input("> ").strip().lower()
-        if cmd == "r":
-            app.start_recording()
-        elif cmd == "s":
-            app.stop_recording()
-        elif cmd == "q":
-            break
+    try:
+        while True:
+            cmd = input("> ").strip().lower()
+            if cmd == "r":
+                app.start_recording()
+            elif cmd == "s":
+                app.stop_recording()
+            elif cmd == "q":
+                break
+    except KeyboardInterrupt:
+        print("\nShutting down Hermes...")
+
+    finally:
+        transcriber.stop()
 
 
 if __name__ == "__main__":
