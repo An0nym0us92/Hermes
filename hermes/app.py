@@ -4,6 +4,7 @@ import pyperclip
 import pyautogui
 
 from .cleanup import basic_cleanup
+from .sound import play_sound
 
 
 class HermesApp:
@@ -14,6 +15,7 @@ class HermesApp:
         self.state = "IDLE"
 
     def start_recording(self):
+        play_sound("start")
         if self.state != "IDLE":
             return
         print("Recording started.")
@@ -21,6 +23,7 @@ class HermesApp:
         self.recorder.start()
 
     def stop_recording(self):
+        play_sound("stop")
         if self.state != "RECORDING":
             return
 
@@ -37,13 +40,16 @@ class HermesApp:
 
     def _on_transcription(self, text, error, audio=None):
         if error:
-            print("Error during transcription:", error)
-            print("Retrying once...")
-            self.transcriber.submit(audio, lambda t, e: self._final_fail(t, e))
+            print("Transcription error:", error)
+            self.state = "IDLE"
             return
 
-        if self.config.cleanup_enabled:
-            text = basic_cleanup(text)
+        if not text:
+            print("No output received.")
+            self.state = "IDLE"
+            return
+
+        text = basic_cleanup(text)
 
         pyperclip.copy(text)
         time.sleep(0.2)
@@ -54,5 +60,12 @@ class HermesApp:
 
 
     def _final_fail(self, text, error):
+        play_sound("error")
         print("Transcription failed twice.")
         self.state = "IDLE"
+
+    def toggle_recording(self):
+        if self.state == "IDLE":
+            self.start_recording()
+        elif self.state == "RECORDING":
+            self.stop_recording()

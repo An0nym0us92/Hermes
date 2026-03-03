@@ -2,6 +2,7 @@ from hermes.config import Config
 from hermes.audio import AudioRecorder
 from hermes.transcriber import Transcriber
 from hermes.app import HermesApp
+from hermes.hotkeys import HotkeyManager
 
 
 def main():
@@ -14,22 +15,19 @@ def main():
 
     app = HermesApp(recorder, transcriber, config)
 
-    print("Hermes ready.")
-    print("Type 'r' to record, 's' to stop, 'q' to quit.")
+    hotkeys = HotkeyManager(app.toggle_recording)
+    hotkeys.start()
+
+    print("Hermes running with global hotkey:", config.hotkey)
+    print("Press Ctrl+C to exit.")
 
     try:
         while True:
-            cmd = input("> ").strip().lower()
-            if cmd == "r":
-                app.start_recording()
-            elif cmd == "s":
-                app.stop_recording()
-            elif cmd == "q":
-                break
+            pass
     except KeyboardInterrupt:
         print("\nShutting down Hermes...")
-
     finally:
+        hotkeys.stop()
         transcriber.stop()
 
 

@@ -40,3 +40,7 @@ class Config:
     @property
     def cleanup_enabled(self):
         return self.data.get("cleanup_enabled", True)
+
+    @property
+    def hotkey(self):
+        return self.data.get("hotkey", "ctrl+space")
