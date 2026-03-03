@@ -1,8 +1,12 @@
+import sys
+from PySide6.QtWidgets import QApplication
+
 from hermes.config import Config
 from hermes.audio import AudioRecorder
 from hermes.transcriber import Transcriber
 from hermes.app import HermesApp
 from hermes.hotkeys import HotkeyManager
+from hermes.ui.tray import HermesTray
 
 
 def main():
@@ -11,24 +15,20 @@ def main():
     transcriber = Transcriber(config)
 
     transcriber.load_model()
+    from hermes.sound import play_sound
+    play_sound("done")
     transcriber.start()
 
-    app = HermesApp(recorder, transcriber, config)
+    engine = HermesApp(recorder, transcriber, config)
 
-    hotkeys = HotkeyManager(app.toggle_recording)
+    hotkeys = HotkeyManager(engine.toggle_recording)
     hotkeys.start()
 
-    print("Hermes running with global hotkey:", config.hotkey)
-    print("Press Ctrl+C to exit.")
+    qt_app = QApplication(sys.argv)
 
-    try:
-        while True:
-            pass
-    except KeyboardInterrupt:
-        print("\nShutting down Hermes...")
-    finally:
-        hotkeys.stop()
-        transcriber.stop()
+    tray = HermesTray(engine, qt_app)
+
+    sys.exit(qt_app.exec())
 
 
 if __name__ == "__main__":
