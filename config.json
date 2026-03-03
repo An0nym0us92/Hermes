@@ -9,6 +9,10 @@
         "settings_position": {
             "x": 33,
             "y": 367
+        },
+        "pill_position": {
+            "x": 5,
+            "y": 1029
         }
     }
 }

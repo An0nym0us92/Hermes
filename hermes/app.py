@@ -13,6 +13,15 @@ class HermesApp:
         self.transcriber = transcriber
         self.config = config
         self.state = "IDLE"
+        self._state_listeners = []
+
+    def add_state_listener(self, callback):
+        self._state_listeners.append(callback)
+
+    def _notify_state(self):
+        for callback in self._state_listeners:
+            callback(self.state)
+            print("STATE:", self.state)
 
     def start_recording(self):
         play_sound("start")
@@ -20,6 +29,7 @@ class HermesApp:
             return
         print("Recording started.")
         self.state = "RECORDING"
+        self._notify_state()   
         self.recorder.start()
 
     def stop_recording(self):
@@ -29,11 +39,13 @@ class HermesApp:
 
         print("Recording stopped.")
         self.state = "PROCESSING"
+        self._notify_state()
         audio = self.recorder.stop()
 
         if audio is None:
             print("No audio captured.")
             self.state = "IDLE"
+            self._notify_state()
             return
 
         self.transcriber.submit(audio, lambda t, e: self._on_transcription(t, e, audio))
@@ -59,6 +71,7 @@ class HermesApp:
         print("Playing done sound")
         play_sound("done")
         self.state = "IDLE"
+        self._notify_state()
 
 
     def _final_fail(self, text, error):

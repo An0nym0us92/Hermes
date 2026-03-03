@@ -8,6 +8,8 @@ from hermes.app import HermesApp
 from hermes.hotkeys import HotkeyManager
 from hermes.ui.tray import HermesTray
 from hermes.sound import play_sound
+from hermes.ui.pill import HermesPill
+from hermes.ui.bridge import EngineBridge
 
 
 def main():
@@ -20,6 +22,7 @@ def main():
     transcriber.start()
 
     engine = HermesApp(recorder, transcriber, config)
+    bridge = EngineBridge(engine)
 
     hotkeys = HotkeyManager(engine.toggle_recording)
     hotkeys.start()
@@ -27,6 +30,8 @@ def main():
     qt_app = QApplication(sys.argv)
 
     tray = HermesTray(engine, qt_app)
+    pill = HermesPill(engine, config)
+    bridge.state_changed.connect(pill.on_state_change)
 
     sys.exit(qt_app.exec())
 
