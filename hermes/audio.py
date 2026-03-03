@@ -9,6 +9,9 @@ class AudioRecorder:
         self.buffer = []
 
     def start(self):
+        if self.recording:
+            return
+
         self.recording = True
         self.buffer = []
 
@@ -22,12 +25,20 @@ class AudioRecorder:
             dtype="float32",
             callback=callback
         )
+
         self.stream.start()
 
     def stop(self):
         self.recording = False
-        self.stream.stop()
-        self.stream.close()
+
+        if hasattr(self, "stream") and self.stream:
+            try:
+                self.stream.stop()
+                self.stream.close()
+            except Exception:
+                pass
+            finally:
+                self.stream = None
 
         if not self.buffer:
             return None

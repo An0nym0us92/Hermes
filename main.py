@@ -7,6 +7,7 @@ from hermes.transcriber import Transcriber
 from hermes.app import HermesApp
 from hermes.hotkeys import HotkeyManager
 from hermes.ui.tray import HermesTray
+from hermes.sound import play_sound
 
 
 def main():
@@ -15,7 +16,6 @@ def main():
     transcriber = Transcriber(config)
 
     transcriber.load_model()
-    from hermes.sound import play_sound
     play_sound("done")
     transcriber.start()
 

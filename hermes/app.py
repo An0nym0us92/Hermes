@@ -56,6 +56,8 @@ class HermesApp:
         pyautogui.hotkey("ctrl", "v")
 
         print("Transcription complete.")
+        print("Playing done sound")
+        play_sound("done")
         self.state = "IDLE"
 
 

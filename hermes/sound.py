@@ -13,6 +13,9 @@ def play_sound(name):
             print(f"Sound file missing: {sound_path}")
             return
 
+        # Stop any currently playing sound
+        winsound.PlaySound(None, winsound.SND_PURGE)
+
         winsound.PlaySound(
             str(sound_path),
             winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT

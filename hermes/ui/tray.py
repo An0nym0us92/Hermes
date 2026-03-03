@@ -2,6 +2,7 @@ from PySide6.QtWidgets import QSystemTrayIcon, QMenu
 from PySide6.QtGui import QIcon, QAction
 from PySide6.QtCore import QObject
 from pathlib import Path
+from hermes.ui.settings import SettingsWindow
 
 
 class HermesTray(QObject):
@@ -9,6 +10,7 @@ class HermesTray(QObject):
         super().__init__()
         self.engine_app = app
         self.qt_app = qt_app
+        self.settings_window = SettingsWindow(app.config)
 
         self.tray = QSystemTrayIcon()
         icon_path = Path(__file__).resolve().parent.parent.parent / "assets" / "icons" / "hermes.ico"
@@ -33,9 +35,16 @@ class HermesTray(QObject):
 
         self.tray.setContextMenu(menu)
         self.tray.show()
+        self.tray.activated.connect(self._handle_click)
+
+    def _handle_click(self, reason):
+        if reason == QSystemTrayIcon.Trigger:
+            self.show_settings()
 
     def show_settings(self):
-        print("Settings window placeholder")
+        self.settings_window.show()
+        self.settings_window.raise_()
+        self.settings_window.activateWindow()
 
     def quit_app(self):
         self.qt_app.quit()

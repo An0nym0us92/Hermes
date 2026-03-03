@@ -1,8 +1,14 @@
 {
-  "model_size": "small",
-  "compute_type": "int8",
-  "beam_size": 3,
-  "language": "en",
-  "cleanup_enabled": true,
-  "hotkey": "ctrl+space"
+    "model_size": "small",
+    "compute_type": "int8",
+    "beam_size": 3,
+    "language": "en",
+    "cleanup_enabled": true,
+    "dev_mode": true,
+    "ui": {
+        "settings_position": {
+            "x": 33,
+            "y": 367
+        }
+    }
 }
