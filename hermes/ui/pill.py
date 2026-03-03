@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QWidget
-from PySide6.QtCore import Qt, QPropertyAnimation
+from PySide6.QtCore import Qt, QPropertyAnimation, QTimer
 from PySide6.QtGui import QPainter, QColor
 
 
@@ -11,8 +11,7 @@ class HermesPill(QWidget):
         self.config = config
         self.state = "IDLE"
 
-        # Slightly larger to allow glow breathing space
-        self.setFixedSize(150, 50)
+        self.setFixedSize(170, 54)
 
         self.setWindowFlag(Qt.FramelessWindowHint)
         self.setWindowFlag(Qt.WindowStaysOnTopHint)
@@ -24,6 +23,11 @@ class HermesPill(QWidget):
         self.fade_anim.setDuration(350)
         self.fade_anim.finished.connect(self._on_fade_finished)
         self._fading_out = False
+
+        # Visual update timer
+        self.wave_timer = QTimer(self)
+        self.wave_timer.timeout.connect(self.update)
+        self.wave_timer.start(30)
 
         self.hide()
 
@@ -71,7 +75,7 @@ class HermesPill(QWidget):
         self.config.save()
 
     # -----------------------
-    # Drag + Click Logic
+    # Drag + Click
     # -----------------------
 
     def mousePressEvent(self, event):
@@ -96,7 +100,7 @@ class HermesPill(QWidget):
             self._dragging = False
 
     # -----------------------
-    # Fade Logic
+    # Fade
     # -----------------------
 
     def _fade_in(self):
@@ -125,7 +129,7 @@ class HermesPill(QWidget):
             self._fading_out = False
 
     # -----------------------
-    # Paint (Manual Glow)
+    # Paint
     # -----------------------
 
     def paintEvent(self, event):
@@ -140,13 +144,22 @@ class HermesPill(QWidget):
         rect_height = height - margin * 2
         radius = rect_height / 2
 
-        # ---- Glow Layer ----
+        # ---- Get Data ----
+        level = self.engine.recorder.get_level()
+        bands = self.engine.recorder.get_bands()
+
+        # ---- Dynamic Glow ----
         if self.state in ("RECORDING", "PROCESSING"):
-            base_alpha = 90 if self.state == "RECORDING" else 60
+
+            if self.state == "RECORDING":
+                strength = min(level * 60.0, 1.0)
+                base_alpha = 40 + int(130 * strength)
+            else:
+                base_alpha = 60
 
             for i in range(3):
                 glow_color = QColor("#6a13ec")
-                glow_color.setAlpha(base_alpha - i * 20)
+                glow_color.setAlpha(max(0, base_alpha - i * 30))
 
                 painter.setBrush(glow_color)
                 painter.setPen(Qt.NoPen)
@@ -175,3 +188,37 @@ class HermesPill(QWidget):
             radius,
             radius
         )
+
+        # ---- Real Frequency Bars (5 Active Bands) ----
+        if self.state == "RECORDING":
+
+            bar_count = 5
+            bar_width = 5
+            spacing = 7
+
+            # Use first 5 meaningful bands
+            active_bands = bands[:5]
+
+            total_width = bar_count * bar_width + (bar_count - 1) * spacing
+            start_x = self.width() / 2 - total_width / 2
+            center_y = self.height() / 2
+            max_bar_height = rect_height * 0.75
+
+            painter.setBrush(QColor("#ffffff"))
+            painter.setPen(Qt.NoPen)
+
+            for i in range(bar_count):
+                band_value = min(active_bands[i] * 1.8, 1.0)
+                bar_height = max(4, max_bar_height * band_value)
+
+                x = start_x + i * (bar_width + spacing)
+                y = center_y - bar_height / 2
+
+                painter.drawRoundedRect(
+                    x,
+                    y,
+                    bar_width,
+                    bar_height,
+                    2,
+                    2
+                )
