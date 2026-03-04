@@ -1,30 +1,48 @@
-# Hermes Setup Guide
+# Hermes Setup (Windows)
 
-## 1. Clone the repository
+## Requirements
 
-git clone <repo_url>
-cd hermes
+- Python 3.11+
+- FFmpeg installed
+- Virtual environment recommended
 
-## 2. Create virtual environment
+---
 
-python -m venv venv
+## Installation
 
-## 3. Activate virtual environment
+1. Clone repository
 
-Windows:
-venv\Scripts\activate
+2. Create virtual environment:
 
-Linux/macOS:
-source venv/bin/activate
+   python -m venv venv
 
-## 4. Upgrade pip
+3. Activate:
 
-python -m pip install --upgrade pip
+   venv\Scripts\activate
 
-## 5. Install dependencies
+4. Install dependencies:
 
-pip install -r requirements.txt
+   pip install -r requirements.txt
 
-## 6. Run Hermes
+---
+
+## Run
 
 python main.py
+
+---
+
+## Notes
+
+- Whisper model loads at startup.
+- First run may take longer.
+- System tray icon appears after launch.
+- Use configured hotkey to start/stop recording.
+
+---
+
+## Known Behaviors
+
+- Screenshot tools may temporarily hide the pill (Windows layered window behavior).
+- FFT visualization is visual-only.
+- Sequential transcription only (no streaming).

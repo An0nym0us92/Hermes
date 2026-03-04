@@ -1,85 +1,72 @@
 # Hermes Roadmap
 
-## v0.1 – Core Engine + Modern UI (Windows Only)
+## v0.1 – Working Prototype (Current Phase)
 
 ENGINE
-- [x] Whisper model preload at startup
-- [x] Sequential transcription queue
-- [x] Manual stop only
-- [x] Auto-copy + auto-paste
-- [x] Basic sentence cleanup
-- [x] Graceful shutdown handling
-- [x] Config loader (JSON-based)
-- [x] Hardened audio stream lifecycle (prevent mic lock)
+- [x] Whisper preload at startup
+- [x] Sequential transcription
+- [x] Manual stop
+- [x] Clipboard auto-copy
+- [x] Retry-on-failure
+- [x] Graceful shutdown
 
-UI – Foundation (PySide6)
+UI
 - [x] System tray integration
-- [x] Single-instance settings window
-- [x] Settings window remembers last position
-- [x] Tray left-click opens settings
-- [x] Tray right-click context menu
-- [ ] Multi-resolution tray icon (.ico: 16x16, 32x32, 48x48)
-
-UI – Pill Overlay
-- [ ] Frameless always-on-top capsule window (180x48)
-- [ ] Fully rounded capsule (height/2 radius)
-- [ ] Bottom-center first launch positioning
-- [ ] Drag-to-move + position persistence
-- [ ] Fade-in on recording start
-- [ ] Fade-out when engine returns to IDLE
-- [ ] Constant glow during recording
-- [ ] Slower pulsing glow during processing
-- [ ] Waveform reacts to microphone loudness only
-- [ ] Click pill to toggle recording
+- [x] Frameless floating pill
+- [x] Fade in/out animation
+- [x] Drag + position persistence
+- [x] 5-band FFT visualizer
+- [x] Dynamic voice-reactive glow
+- [x] Dracula theme
 
 SOUND
-- [x] Basic start/stop/done/error sounds
-- [ ] Refine subtle sci-fi sound theme
-- [ ] Sound toggle (enabled/silent)
-- [ ] User sound theme support
-- [ ] Volume control
+- [x] Start sound
+- [x] Stop sound
+- [x] Done sound
+- [x] Error sound
+
+STATUS:
+Working prototype complete.
 
 ---
 
-## v0.2 – Stability & Customization
+## v1.0 – Stable Daily Driver
 
-- [ ] Config validation layer
-- [ ] Hotkey configurable via config
-- [ ] Microphone selection support
-- [ ] Minimal debug logging
-- [ ] Non-destructive repetition suppression
-- [ ] Volume normalization option
-- [ ] Long-recording chunked transcription
-- [ ] Performance monitoring utility
-- [ ] Light theme option
-- [ ] Pill position configuration UI
+Goals:
+- Polish tray icon (.ico multi-resolution)
+- Add Hermes logo to pill
+- Minor spacing refinements
+- Clean settings panel
+- Optional mic selection
+- Basic logging toggle
 
----
-
-## v0.3 – Background Service Mode
-
-- [ ] True background daemon architecture
-- [ ] Auto-start with Windows
-- [ ] Silent background mode
-- [ ] Resource watchdog system
+Focus:
+Stability and usability.
 
 ---
 
-## v0.4 – Advanced Capabilities
+## v2.0 – Feature Expansion
 
-- [ ] Streaming (live) transcription mode
-- [ ] Cross-platform support
-- [ ] Local API endpoint
-- [ ] CLI mode
-- [ ] Persistent transcription history
-- [ ] Docker container support
-- [ ] Plugin architecture
+- Configurable hotkey
+- History panel
+- Light performance monitor
+- Long-recording chunk handling
+- Optional light theme
+- Better configuration UI
+
+This phase is personal enhancement.
 
 ---
 
-## Identity
+## v3.0 – Production Vision
 
-Hermes is a lightweight voice infrastructure daemon.
-Clipboard-first.
-Invisible until needed.
-Minimal, modern, deterministic.
+- Background Windows service mode
+- Auto-start on login
+- Local API endpoint
+- Docker packaging
+- Cross-platform support
+- Plugin architecture
+- Multi-model support
+- Cloud sync option
+
+This phase is long-term engineering vision.

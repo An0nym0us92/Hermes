@@ -14,7 +14,12 @@ class HermesTray(QObject):
 
         self.tray = QSystemTrayIcon()
         icon_path = Path(__file__).resolve().parent.parent.parent / "assets" / "icons" / "hermes.ico"
-        self.tray.setIcon(QIcon(str(icon_path)))
+        icon = QIcon(str(icon_path))
+        self.tray.setIcon(icon)
+        self.tray.setToolTip("Hermes")
+
+        # Optional but helps on some systems
+        self.tray.setVisible(True)
         self.tray.setToolTip("Hermes")
 
         menu = QMenu()
