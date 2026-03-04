@@ -8,21 +8,18 @@ from hermes.ui.settings import SettingsWindow
 class HermesTray(QObject):
     def __init__(self, app, qt_app):
         super().__init__()
+
         self.engine_app = app
         self.qt_app = qt_app
-        self.settings_window = SettingsWindow(app.config)
+        self.settings_window = SettingsWindow(app.config, app)
 
         self.tray = QSystemTrayIcon()
         icon_path = Path(__file__).resolve().parent.parent.parent / "assets" / "icons" / "hermes.ico"
-        icon = QIcon(str(icon_path))
-        self.tray.setIcon(icon)
+        self.tray.setIcon(QIcon(str(icon_path)))
         self.tray.setToolTip("Hermes")
 
-        # Optional but helps on some systems
-        self.tray.setVisible(True)
-        self.tray.setToolTip("Hermes")
-
-        menu = QMenu()
+        # 🔥 IMPORTANT: store menu on self
+        self.menu = QMenu()
 
         self.toggle_action = QAction("Start / Stop Recording")
         self.toggle_action.triggered.connect(self.engine_app.toggle_recording)
@@ -30,16 +27,17 @@ class HermesTray(QObject):
         self.settings_action = QAction("Settings")
         self.settings_action.triggered.connect(self.show_settings)
 
-        quit_action = QAction("Quit")
-        quit_action.triggered.connect(self.quit_app)
+        self.quit_action = QAction("Quit")
+        self.quit_action.triggered.connect(self._quit_app)
 
-        menu.addAction(self.toggle_action)
-        menu.addAction(self.settings_action)
-        menu.addSeparator()
-        menu.addAction(quit_action)
+        self.menu.addAction(self.toggle_action)
+        self.menu.addAction(self.settings_action)
+        self.menu.addSeparator()
+        self.menu.addAction(self.quit_action)
 
-        self.tray.setContextMenu(menu)
+        self.tray.setContextMenu(self.menu)
         self.tray.show()
+
         self.tray.activated.connect(self._handle_click)
 
     def _handle_click(self, reason):
@@ -51,5 +49,6 @@ class HermesTray(QObject):
         self.settings_window.raise_()
         self.settings_window.activateWindow()
 
-    def quit_app(self):
+    def _quit_app(self):
+        self.tray.hide()
         self.qt_app.quit()

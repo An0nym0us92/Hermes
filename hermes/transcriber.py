@@ -2,6 +2,7 @@ import threading
 import queue
 import numpy as np
 from faster_whisper import WhisperModel
+from hermes.sound import play_sound
 
 
 class Transcriber:
@@ -14,12 +15,21 @@ class Transcriber:
 
     def load_model(self):
         print("Loading Whisper model...")
-        self.model = WhisperModel(
-            self.config.model_size,
-            device="cpu",
-            compute_type=self.config.compute_type
-        )
-        print("Model loaded.")
+        try:
+            self.model = WhisperModel(
+                self.config.model_size,
+                device="cpu",
+                compute_type=self.config.compute_type
+            )
+            print("Model loaded.")
+
+            # Play error sound on successful load (as requested)
+            play_sound("boot", self.config)
+
+        except Exception as e:
+            print(f"Model load failed: {e}")
+            # No sound on failure (as requested)
+            raise
 
     def start(self):
         self.worker.start()

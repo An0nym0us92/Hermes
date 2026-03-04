@@ -5,6 +5,17 @@
     "language": "en",
     "cleanup_enabled": true,
     "dev_mode": true,
+    "history_limit": 20,
+    "sound_enabled": true,
+    "sound_boot": true,
+    "sound_start": true,
+    "sound_stop": true,
+    "sound_done": true,
+    "sound_error": true,
+    "push_to_talk": false,
+    "launch_on_startup": false,
+    "logging_enabled": false,
+    "selected_mic": "Microsoft Sound Mapper - Input",
     "ui": {
         "settings_position": {
             "x": 33,

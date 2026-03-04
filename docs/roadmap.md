@@ -1,139 +1,249 @@
-Hermes Roadmap
-v0.1 – Prototype Foundation (Completed)
+Good. The content is solid. The problem isn’t scope — it’s visibility. Right now it reads like notes. We’ll turn it into a **clear status dashboard** without removing anything.
 
-ENGINE
+Nothing deleted. Just structured.
 
- Whisper preload at startup
+Here is the polished, Markdown-ready version:
 
- Sequential transcription model
+---
 
- Manual stop control
+# Hermes Roadmap
 
- Clipboard auto-copy
+---
 
- Retry-on-failure logic
+## ✅ v0.1 – Prototype Foundation (Completed)
 
- Graceful shutdown handling
+**Status:** ✔ Fully Complete
+**State:** Stable Prototype Achieved
 
-AUDIO
+### ENGINE
 
- 16kHz mono capture
+* [x] Whisper preload at startup
+* [x] Sequential transcription model
+* [x] Manual stop control
+* [x] Clipboard auto-copy
+* [x] Retry-on-failure logic
+* [x] Graceful shutdown handling
 
- FFT analysis (7 internal bands, 5 visible)
+### AUDIO
 
- Per-frame scaling
+* [x] 16kHz mono capture
+* [x] FFT analysis (7 internal bands, 5 visible)
+* [x] Per-frame scaling
+* [x] Stable InputStream lifecycle
 
- Stable InputStream lifecycle
+### UI
 
-UI
+* [x] Frameless floating pill
+* [x] Fade in/out lifecycle
+* [x] Drag + position persistence
+* [x] 5-band frequency visualizer
+* [x] Dynamic glow
+* [x] Dracula theme only
 
- Frameless floating pill
+### SYSTEM
 
- Fade in/out lifecycle
+* [x] System tray integration
+* [x] Global hotkey toggle
+* [x] Audio feedback (start / stop / done / error)
 
- Drag + position persistence
+---
 
- 5-band frequency visualizer
+## 🚧 v1.0 – Stable Daily Driver (Current Phase)
 
- Dynamic glow
+**Status:** In Progress
+**Goal:** Freeze architecture. Ship stable daily driver. No feature creep.
 
- Dracula theme only
+### UI POLISH
 
-SYSTEM
+* [x] Hermes logo integration
+* [x] Compact 125px pill layout
+* [x] Recording radiance
+* [x] Premium processing animation
+* [x] Spacing refinement
 
- System tray integration
+### TRAY
 
- Global hotkey toggle
+* [ ] Multi-resolution `.ico` packaging verification
 
- Audio feedback (start/stop/done/error)
+### SETTINGS
 
-Status: Stable prototype achieved.
+* [ ] Clean layout pass
+* [ ] Remove unused options
+* [ ] Improve structure clarity
 
-v1.0 – Stable Daily Driver (Current Phase)
+### ENGINE QUALITY
 
-UI POLISH
+* [ ] Optional mic selection
+* [ ] Basic logging toggle
+* [ ] Minor error messaging polish
 
- Hermes logo integration
+---
 
- Compact 125px pill layout
+## 🔧 v1.1 – Stability & Usability
 
- Recording radiance
+**Status:** Planned
+**Scope:** Refinement only (No new features)
 
- Premium processing animation
+* [ ] Micro performance improvements
+* [ ] Memory footprint check
+* [ ] Edge-case audio handling
+* [ ] Minor UX refinements
+* [ ] Error reporting cleanup
 
- Spacing refinement
+---
 
-TRAY
+## 🚀 v2.0 – Personal Power Features
 
- Multi-resolution .ico packaging verification
+**Status:** Future Expansion
+**Scope:** Enhancement, not core rewrite
 
-SETTINGS
+* [ ] Configurable hotkey
+* [ ] History panel
+* [ ] Long recording chunk handling
+* [ ] Optional light theme
+* [ ] Enhanced configuration UI
+* [ ] Lightweight performance monitor
 
- Clean layout pass
+---
 
- Remove unused options
+## 🏗 v3.0 – Platform Evolution
 
- Improve structure clarity
+**Status:** Long-Term Vision
+**Scope:** Architectural Expansion
 
-ENGINE QUALITY
+* [ ] Background Windows service mode
+* [ ] Auto-start on login
+* [ ] Local API endpoint
+* [ ] Plugin system
+* [ ] Multi-model support
+* [ ] Cross-platform support
+* [ ] Docker packaging
+* [ ] Optional cloud sync
 
- Optional mic selection
+---
 
- Basic logging toggle
+# What Changed (Structurally)
 
- Minor error messaging polish
+* Clear completion markers
+* Explicit phase status labels
+* Checkboxes for visibility
+* Goals stated per phase
+* Emotional ambiguity removed
 
-Goal:
-Freeze architecture.
-Ship stable daily driver.
-No feature creep.
+Now you can glance at this and instantly know:
 
-v1.1 – Stability & Usability
+* v0.1 = done
+* v1.0 = active
+* v1.1 = hardening
+* v2.0 = enhancement
+* v3.0 = evolution
 
-Micro performance improvements
+That’s how roadmaps should read.
 
-Memory footprint check
 
-Edge-case audio handling
 
-Minor UX refinements
 
-Error reporting cleanup
 
-No new features.
+On Home page:
 
-v2.0 – Personal Power Features
+Session
 
-Configurable hotkey
+Recordings this session
 
-History panel
+Words this session
 
-Long recording chunk handling
+Average WPM (session)
 
-Optional light theme
+Total speaking time (session)
 
-Enhanced configuration UI
+Today
 
-Lightweight performance monitor
+Recordings today
 
-This is enhancement, not core rewrite.
+Words today
 
-v3.0 – Platform Evolution
+Average WPM today
 
-Background Windows service mode
+Total speaking time today
 
-Auto-start on login
+We can compute Today from history.json by filtering timestamps.
 
-Local API endpoint
+Cheap.
+Reliable.
+Real.
 
-Plugin system
+No fake analytics.
 
-Multi-model support
+⚙ Settings Sidebar Structure (Final Lock)
 
-Cross-platform support
+Sidebar:
 
-Docker packaging
+Home
 
-Optional cloud sync
+Configuration
 
-This is architectural expansion.
+Sound
+
+History
+
+No Statistics tab.
+Stats live in Home.
+
+⚙ Configuration Page (Final Scope)
+
+Recording:
+
+Microphone dropdown
+
+Push-to-talk toggle
+
+Toggle hotkey display (editable later)
+
+History limit dropdown (10 / 20 / 50)
+
+Application:
+
+Launch at startup
+
+Enable logging
+
+That’s it.
+
+No fake toggles.
+No appearance junk.
+
+🔊 Sound Page
+
+Enable sounds (master)
+
+Start sound toggle
+
+Stop sound toggle
+
+Done sound toggle
+
+Error sound toggle
+
+Flags stored in config.json.
+
+play_sound() 
+
+sound
+
+ will check config before playing.
+
+📜 History Page
+
+Scroll list:
+
+Timestamp
+
+Text preview
+
+Copy on click
+
+Clear history
+
+History size dropdown
+
+Loaded lazily.
