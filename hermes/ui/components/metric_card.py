@@ -1,31 +1,28 @@
-from PySide6.QtWidgets import QFrame, QVBoxLayout, QLabel
-from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
 
 
-class MetricCard(QFrame):
-    """
-    Small reusable card widget used on the Home page
-    to display metrics like Words, Recordings, WPM, etc.
-    """
+class MetricCard(QWidget):
 
-    def __init__(self, label, value="0"):
+    def __init__(self, label_text):
         super().__init__()
 
         self.setObjectName("MetricCard")
-        self.setMinimumWidth(160)
-        self.setMinimumHeight(100)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setContentsMargins(18, 14, 18, 14)
+        layout.setSpacing(6)
 
-        self.label = QLabel(label.upper())
+        self.label = QLabel(label_text)
         self.label.setObjectName("MetricLabel")
 
-        self.value = QLabel(str(value))
+        self.value = QLabel("0")
         self.value.setObjectName("MetricValue")
 
+        # CRITICAL FIX — prevents the black placeholder bars
+        self.label.setStyleSheet("background: transparent;")
+        self.value.setStyleSheet("background: transparent;")
+
         layout.addWidget(self.label)
-        layout.addStretch()
         layout.addWidget(self.value)
 
     def set_value(self, value):

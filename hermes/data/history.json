@@ -117,5 +117,19 @@
         "word_count": 178,
         "wpm": 111.35,
         "text": "Ok so now I have added the code that you gave and yeah again say previous issue is there  do something about this we need to fix this once and for all now  these things work great the buttons like on clicking they are giving that purple gradient  but I want that purple gradient on hover itself on hover it is giving white  I want that on hover it should be purple and on clicking it should done white  and the entire side panel should be like differentiated from the main panel  because now they are looking uniform and system status active is looking good  just give bit more spacing and just make the dot active below system status not in line  the overview is fine the session today also look fine typography is good  but I will show you the banding is still there we need to fix the banding  because the text looks like it is written like in the form of a calculator screen  I don't want that type of feeling it should look natural."
+    },
+    {
+        "timestamp": "2026-03-05T18:13:35.962572",
+        "duration_sec": 92.44,
+        "word_count": 69,
+        "wpm": 44.78,
+        "text": "What I mean to say is those texts are not looking like naturally placed, they are looking  like they are inside some kind of placeholder and that placeholder is also looking like  opaquely.  I just wanted to blend with the background.  Whatever is possible please do, this has been the issue since a long time and you  have any query regarding how to solve this, just please solve this."
+    },
+    {
+        "timestamp": "2026-03-05T18:18:05.810423",
+        "duration_sec": 107.47,
+        "word_count": 250,
+        "wpm": 139.57,
+        "text": "Yeah it is finally looking fine now I wanted this only now like we gave these more refined  look what I mean to say is like say recordings is there words is there then the number should  be centered they should not be left unant to them they should be centered with respect  to them because currently it looks like the zero is below r but it should like be  in between and these are looking like stats can we make them look like some kind of card  or will this is the final and yes like improve the font sizes if these are looking very small  it is too much empty space on the screen utilize the entire space there is nothing much more to  add now so like fill the space make the fonts larger and whatever we can do to make the space  not look empty is do it if you want to reduce the size of the window that's also fine but it  should not look very small like currently the font is looking too small and the numbers are  looking big and bold that is great but the numbers are not centered they're left so make  them centered and the system status is also looking too small the dot active is looking good  and yes this is the current status and what you're saying about spacing yeah like if you  want to try that try that if I something is wrong I will tell you."
     }
 ]
