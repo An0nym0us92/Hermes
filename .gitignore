@@ -1,10 +1,28 @@
-@"
+# Virtual environments
 venv/
+.env/
+
+# Python cache
 __pycache__/
 *.pyc
-.env
+*.pyo
+*.pyd
+
+# IDEs
 .vscode/
 .idea/
+
+# Build artifacts
 dist/
 build/
-"@ | Set-Content .gitignore
+*.spec
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+assets/screenshots/*
+!assets/screenshots/.keep

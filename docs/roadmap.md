@@ -1,21 +1,17 @@
-Good. The content is solid. The problem isn’t scope — it’s visibility. Right now it reads like notes. We’ll turn it into a **clear status dashboard** without removing anything.
-
-Nothing deleted. Just structured.
-
-Here is the polished, Markdown-ready version:
+# Hermes – Project Roadmap & Product Specification
 
 ---
 
-# Hermes Roadmap
+# Product Roadmap
 
 ---
 
-## ✅ v0.1 – Prototype Foundation (Completed)
+## ✅ v0.1 — Prototype Foundation *(Completed)*
 
 **Status:** ✔ Fully Complete
 **State:** Stable Prototype Achieved
 
-### ENGINE
+### Engine
 
 * [x] Whisper preload at startup
 * [x] Sequential transcription model
@@ -24,12 +20,12 @@ Here is the polished, Markdown-ready version:
 * [x] Retry-on-failure logic
 * [x] Graceful shutdown handling
 
-### AUDIO
+### Audio
 
 * [x] 16kHz mono capture
 * [x] FFT analysis (7 internal bands, 5 visible)
 * [x] Per-frame scaling
-* [x] Stable InputStream lifecycle
+* [x] Stable `InputStream` lifecycle
 
 ### UI
 
@@ -37,10 +33,10 @@ Here is the polished, Markdown-ready version:
 * [x] Fade in/out lifecycle
 * [x] Drag + position persistence
 * [x] 5-band frequency visualizer
-* [x] Dynamic glow
-* [x] Dracula theme only
+* [x] Dynamic glow animation
+* [x] Dracula theme
 
-### SYSTEM
+### System
 
 * [x] System tray integration
 * [x] Global hotkey toggle
@@ -48,57 +44,58 @@ Here is the polished, Markdown-ready version:
 
 ---
 
-## 🚧 v1.0 – Stable Daily Driver (Current Phase)
+## 🚧 v1.0 — Stable Daily Driver *(Current Phase)*
 
 **Status:** In Progress
-**Goal:** Freeze architecture. Ship stable daily driver. No feature creep.
+**Goal:** Freeze architecture and ship a stable daily-use tool.
+**Policy:** No feature creep.
 
-### UI POLISH
+### UI Polish
 
 * [x] Hermes logo integration
 * [x] Compact 125px pill layout
-* [x] Recording radiance
+* [x] Recording radiance effect
 * [x] Premium processing animation
 * [x] Spacing refinement
 
-### TRAY
+### Tray
 
 * [ ] Multi-resolution `.ico` packaging verification
 
-### SETTINGS
+### Settings
 
 * [ ] Clean layout pass
 * [ ] Remove unused options
 * [ ] Improve structure clarity
 
-### ENGINE QUALITY
+### Engine Quality
 
-* [ ] Optional mic selection
+* [ ] Optional microphone selection
 * [ ] Basic logging toggle
-* [ ] Minor error messaging polish
+* [ ] Minor error-message polish
 
 ---
 
-## 🔧 v1.1 – Stability & Usability
+## 🔧 v1.1 — Stability & Usability
 
 **Status:** Planned
-**Scope:** Refinement only (No new features)
+**Scope:** Refinement only *(no new features)*
 
 * [ ] Micro performance improvements
-* [ ] Memory footprint check
+* [ ] Memory footprint verification
 * [ ] Edge-case audio handling
 * [ ] Minor UX refinements
 * [ ] Error reporting cleanup
 
 ---
 
-## 🚀 v2.0 – Personal Power Features
+## 🚀 v2.0 — Personal Power Features
 
 **Status:** Future Expansion
-**Scope:** Enhancement, not core rewrite
+**Scope:** Enhancement, not a core rewrite
 
 * [ ] Configurable hotkey
-* [ ] History panel
+* [ ] History panel improvements
 * [ ] Long recording chunk handling
 * [ ] Optional light theme
 * [ ] Enhanced configuration UI
@@ -106,10 +103,10 @@ Here is the polished, Markdown-ready version:
 
 ---
 
-## 🏗 v3.0 – Platform Evolution
+## 🏗 v3.0 — Platform Evolution
 
 **Status:** Long-Term Vision
-**Scope:** Architectural Expansion
+**Scope:** Architectural expansion
 
 * [ ] Background Windows service mode
 * [ ] Auto-start on login
@@ -122,128 +119,185 @@ Here is the polished, Markdown-ready version:
 
 ---
 
-# What Changed (Structurally)
+# Structural Improvements Introduced
+
+This roadmap now includes:
 
 * Clear completion markers
 * Explicit phase status labels
-* Checkboxes for visibility
-* Goals stated per phase
-* Emotional ambiguity removed
+* Checkbox tracking for progress visibility
+* Goals defined per phase
+* Removal of ambiguity in project direction
 
-Now you can glance at this and instantly know:
+A quick glance now reveals the development state:
 
-* v0.1 = done
-* v1.0 = active
-* v1.1 = hardening
-* v2.0 = enhancement
-* v3.0 = evolution
+* **v0.1** → Complete
+* **v1.0** → Active
+* **v1.1** → Hardening phase
+* **v2.0** → Feature expansion
+* **v3.0** → Long-term evolution
 
-That’s how roadmaps should read.
+---
 
+# Home Page Metrics (Final Design)
 
+The Home page contains **two sections of statistics**.
 
+These are intentionally simple and derived from real data only.
 
+---
 
-On Home page:
+## Session Statistics
 
-Session
+Metrics reset whenever Hermes restarts.
 
-Recordings this session
+Displayed values:
 
-Words this session
+* Recordings this session
+* Words this session
+* Average WPM (session)
+* Total speaking time (session)
 
-Average WPM (session)
+These are calculated from runtime counters inside the engine.
 
-Total speaking time (session)
+---
 
-Today
+## Today Statistics
 
-Recordings today
+Metrics derived from `history.json`.
 
-Words today
+Displayed values:
 
-Average WPM today
+* Recordings today
+* Words today
+* Average WPM today
+* Total speaking time today
 
-Total speaking time today
+Implementation strategy:
 
-We can compute Today from history.json by filtering timestamps.
+```
+Filter history.json entries by timestamp → current date
+Aggregate metrics
+```
 
-Cheap.
-Reliable.
-Real.
+Advantages:
 
-No fake analytics.
+* Cheap to compute
+* Reliable
+* Fully local
+* No artificial analytics
 
-⚙ Settings Sidebar Structure (Final Lock)
+---
 
-Sidebar:
+# Settings Sidebar Structure (Final Lock)
 
-Home
+The settings sidebar contains only four sections:
 
-Configuration
+* **Home**
+* **Configuration**
+* **Sound**
+* **History**
 
-Sound
+There is **no separate Statistics tab**.
 
-History
+Statistics live directly inside **Home**.
 
-No Statistics tab.
-Stats live in Home.
+---
 
-⚙ Configuration Page (Final Scope)
+# Configuration Page (Final Scope)
 
-Recording:
+The configuration page contains only essential controls.
 
-Microphone dropdown
+## Recording
 
-Push-to-talk toggle
+* Microphone dropdown
+* Push-to-talk toggle
+* Hotkey display *(editable later)*
+* History limit dropdown
 
-Toggle hotkey display (editable later)
+  * 10
+  * 20
+  * 50
 
-History limit dropdown (10 / 20 / 50)
+## Application
 
-Application:
+* Launch at startup
+* Enable logging
 
-Launch at startup
+No cosmetic toggles.
+No unnecessary UI options.
 
-Enable logging
+---
 
-That’s it.
+# Sound Page
 
-No fake toggles.
-No appearance junk.
+Controls system audio feedback.
 
-🔊 Sound Page
+## Options
 
-Enable sounds (master)
+* Enable sounds *(master toggle)*
+* Start sound toggle
+* Stop sound toggle
+* Done sound toggle
+* Error sound toggle
 
-Start sound toggle
+These flags are stored in:
 
-Stop sound toggle
+```
+config.json
+```
 
-Done sound toggle
+Sound playback behavior:
 
-Error sound toggle
+```
+play_sound(event, config)
+```
 
-Flags stored in config.json.
+The `play_sound()` function checks configuration flags before playing any sound.
 
-play_sound() 
+---
 
-sound
+# History Page
 
- will check config before playing.
+The history interface displays past transcripts.
 
-📜 History Page
+## History List
 
-Scroll list:
+Each entry shows:
 
-Timestamp
+* Timestamp
+* Text preview
 
-Text preview
+Interaction behavior:
 
-Copy on click
+* Clicking an item copies text
+* Selecting an item loads it into the preview editor
 
-Clear history
+## Controls
 
-History size dropdown
+* Copy edited text
+* Clear history
 
-Loaded lazily.
+## Additional Settings
+
+* History size dropdown
+
+## Performance Strategy
+
+History entries are **loaded lazily** to avoid unnecessary UI overhead.
+
+---
+
+# Design Philosophy
+
+Hermes intentionally avoids unnecessary complexity.
+
+Principles:
+
+* Local-first processing
+* Minimal UI
+* Real metrics instead of fake analytics
+* Fast interaction loop
+* Stable architecture before feature expansion
+
+Hermes is designed to behave like a **system utility**, not a large application.

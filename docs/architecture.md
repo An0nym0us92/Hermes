@@ -1,121 +1,344 @@
 # Hermes Architecture
 
-## Overview
+Hermes is intentionally designed as a **small but well-layered system**.
+The goal of the architecture is clarity: each part of the application should have a single, obvious responsibility.
 
-Hermes is a Windows-only, system-tray voice transcription utility.
+The application is divided into four layers:
 
-It provides:
-- Global hotkey activation
-- Floating minimal UI (pill overlay)
-- Real-time frequency visualization
-- Whisper-based transcription
-- Clipboard auto-copy
+```
+UI Layer
+Engine Layer
+Core Layer
+Data Layer
+```
 
-Hermes is designed as a lightweight local-first voice tool.
+Each layer depends only on the layers below it.
 
----
+```
+UI
+ ↓
+Engine
+ ↓
+Core
+ ↓
+Data
+```
 
-## High-Level Flow
-
-1. Application boot
-   - Load config
-   - Preload Whisper model
-   - Initialize audio recorder
-   - Initialize engine
-   - Initialize Qt app
-   - Start system tray
-
-2. Recording lifecycle
-
-   IDLE
-     → RECORDING (mic active)
-     → PROCESSING (transcription)
-     → IDLE
-
-3. Output
-   - Text copied to clipboard
-   - Optional paste via Ctrl+V
+This keeps the application understandable and prevents tight coupling between unrelated components.
 
 ---
 
-## Core Modules
+# High-Level System Diagram
 
-### main.py
-Entry point.
-Bootstraps config, engine, UI, tray, hotkeys.
+```
+Hotkey
+   ↓
+Hermes Engine
+   ↓
+Audio Recorder
+   ↓
+Whisper Transcriber
+   ↓
+Text Cleanup
+   ↓
+Clipboard + Auto Paste
+   ↓
+History Storage
+```
+
+Meanwhile, the UI observes the engine state:
+
+```
+Engine State
+   ↓
+Bridge (Qt Signal Adapter)
+   ↓
+Pill UI + Settings UI
+```
+
+---
+
+# Layer Overview
+
+## UI Layer
+
+Responsible for **all user interface components**.
+
+Files:
+
+```
+pill.py
+tray.py
+settings.py
+bridge.py
+```
+
+### Responsibilities
+
+• Floating recording indicator
+• System tray integration
+• Settings window
+• Displaying statistics and history
+
+The UI does **not contain business logic**.
+Instead it listens to state updates from the engine.
+
+The `EngineBridge` converts engine callbacks into Qt signals so the UI can react safely.
+
+---
+
+## Engine Layer
+
+The **runtime brain** of Hermes.
+
+Files:
+
+```
+app.py
+audio.py
+transcriber.py
+cleanup.py
+hotkeys.py
+sound.py
+```
 
 ### app.py
-Coordinates:
-- AudioRecorder
-- Transcriber
-- State transitions
+
+The central coordinator.
+
+Responsibilities:
+
+• start/stop recording
+• manage application state
+• orchestrate transcription pipeline
+• update statistics
+• push results to clipboard
+• save history
+
+State machine:
+
+```
+IDLE
+RECORDING
+PROCESSING
+```
+
+---
 
 ### audio.py
-- sounddevice InputStream
-- 16kHz mono capture
-- FFT-based analysis
-- Log compression
-- 5-band UI output
 
-Exposes:
-- get_level()
-- get_bands()
+Handles microphone recording and signal analysis.
+
+Responsibilities:
+
+• capture microphone input
+• buffer audio for Whisper
+• compute loudness level
+• compute frequency bands for UI visualization
+
+The pill animation is driven by FFT band energy.
+
+---
 
 ### transcriber.py
-- Loads Whisper model at startup
-- Sequential transcription
-- No streaming mode (v0.1)
 
-### ui/pill.py
-- Frameless floating overlay
-- Dracula styling
-- Fade in/out animation
-- Drag + position persistence
-- 5 frequency bars
-- Voice-reactive glow
+Handles speech recognition using **Faster-Whisper**.
 
-### ui/tray.py
-- System tray icon
-- Settings launcher
-- Context menu
+Responsibilities:
+
+• load Whisper model
+• run transcription worker thread
+• return transcription results asynchronously
+
+The model is loaded once during startup.
+
+---
+
+### cleanup.py
+
+Performs minimal formatting on Whisper output.
+
+Operations include:
+
+```
+strip whitespace
+capitalize first letter
+ensure sentence punctuation
+```
+
+Hermes intentionally avoids heavy text manipulation.
+
+---
+
+### hotkeys.py
+
+Handles global keyboard shortcuts.
+
+A background listener detects **double-taps of the hotkey** and triggers recording.
+
+Default behavior:
+
+```
+F8 pressed twice → toggle recording
+```
+
+---
+
+### sound.py
+
+Provides audio feedback for key application events.
+
+Sound events include:
+
+```
+boot
+start
+stop
+done
+error
+```
+
+---
+
+## Core Layer
+
+Shared infrastructure utilities.
+
+Files:
+
+```
+config.py
+paths.py
+```
 
 ### config.py
-- JSON-based config
-- Persistent UI state
+
+Loads and saves `config.json`.
+
+Configuration includes:
+
+```
+model size
+compute type
+beam size
+selected microphone
+sound settings
+history limit
+UI positions
+```
 
 ---
 
-## Design Principles
+### paths.py
 
-- Minimal UI
-- Dracula theme only
-- Sequential processing only
-- No feature creep
-- Windows first
-- CPU-light
-- No streaming in v1
+Defines canonical filesystem paths for the application.
 
----
+Examples:
 
-## Visual System
+```
+PROJECT_ROOT
+ASSETS_DIR
+ICONS_DIR
+SOUNDS_DIR
+```
 
-The pill overlay uses:
-- FFT frequency split (7 internal bands)
-- 5-band visible representation
-- Log amplitude compression
-- Per-frame scaling
-- Dynamic glow proportional to loudness
-
-Glow and waveform are visual-only and do not affect engine behavior.
+Centralizing paths prevents fragile relative imports.
 
 ---
 
-## Current Stability
+## Data Layer
 
-v0.1 Core:
-- Stable
-- No freezing
-- No deadlocks
-- Reliable hotkey
-- Responsive UI
-- Fast transcription
+Handles persistent storage.
+
+Files:
+
+```
+history_manager.py
+```
+
+### history_manager.py
+
+Stores transcript history in JSON format.
+
+Each entry contains:
+
+```
+timestamp
+duration_sec
+word_count
+wpm
+text
+```
+
+History is automatically limited by the `history_limit` setting.
+
+---
+
+# State Machine
+
+Hermes operates with three runtime states.
+
+```
+IDLE
+RECORDING
+PROCESSING
+```
+
+### IDLE
+
+No recording is active.
+The pill UI is hidden.
+
+### RECORDING
+
+Microphone audio is being captured.
+
+The pill UI shows:
+
+• microphone activity bars
+• glow animation
+
+### PROCESSING
+
+Audio has been recorded and is being transcribed by Whisper.
+
+The pill switches to a **processing animation** until the result returns.
+
+---
+
+# Design Principles
+
+Hermes follows several guiding principles.
+
+### Local-first
+
+All speech recognition runs locally using Faster-Whisper.
+
+### Minimal UI
+
+The interface stays out of the way and only appears when needed.
+
+### Clear architecture
+
+Each module has a single responsibility.
+
+### Low latency
+
+The system is designed for quick capture and immediate paste.
+
+---
+
+# Why Hermes Exists
+
+Most dictation tools are:
+
+• cloud-based
+• slow
+• intrusive
+
+Hermes explores a different philosophy:
+
+A **local utility** that quietly converts speech to text and disappears again.
+
+Speak.
+Hermes writes.

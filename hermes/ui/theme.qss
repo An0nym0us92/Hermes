@@ -1,0 +1,90 @@
+/* Global window background */
+
+QWidget {
+    background-color: #0f1221;
+    color: #e6e8f2;
+    font-family: "Segoe UI";
+    font-size: 13px;
+}
+
+/* Sidebar */
+
+Sidebar {
+    background-color: #14172a;
+    border-right: 1px solid #2a2e45;
+}
+
+/* Sidebar Logo */
+
+#SidebarLogo {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Sidebar buttons */
+
+#SidebarButton {
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #9aa0b5;
+}
+
+#SidebarButton:hover {
+    background-color: #1e2238;
+    color: #ffffff;
+}
+
+#SidebarButton:pressed {
+    background-color: #2a1e4d;
+}
+
+/* Header */
+
+Header {
+    background-color: #171a2b;
+    border-bottom: 1px solid #2a2e45;
+}
+
+#SystemStatus {
+    font-weight: 500;
+    color: #3ddc97;
+}
+
+/* Page title */
+
+#PageTitle {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Section labels */
+
+#SectionLabel {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #7c4dff;
+}
+
+/* Metric cards */
+
+#MetricCard {
+    background-color: #1e2238;
+    border-radius: 12px;
+    border: 1px solid #2a2e45;
+}
+
+#MetricLabel {
+    color: #9aa0b5;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#MetricValue {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+}
