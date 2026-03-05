@@ -23,7 +23,7 @@ class Transcriber:
             )
             print("Model loaded.")
 
-            # Play error sound on successful load (as requested)
+            # Play boot sound on successful load (as requested)
             play_sound("boot", self.config)
 
         except Exception as e:

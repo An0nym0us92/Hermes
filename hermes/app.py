@@ -113,9 +113,8 @@ class HermesApp:
 
         # ---- Clipboard + Paste ----
         pyperclip.copy(text)
-        time.sleep(0.2)
         pyautogui.hotkey("ctrl", "v")
-
+        time.sleep(0.10)
         play_sound("done", self.config)
 
         self.state = "IDLE"

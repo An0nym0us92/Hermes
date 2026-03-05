@@ -67,12 +67,7 @@ class HistoryManager:
         self._write([])
 
     def delete(self, index):
-        """
-        Delete entry by index (based on storage order).
-        Index corresponds to get_all() order.
-        """
         data = self._read()
-
         if 0 <= index < len(data):
             del data[index]
             self._write(data)

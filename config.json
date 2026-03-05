@@ -8,8 +8,8 @@
     "history_limit": 20,
     "sound_enabled": true,
     "sound_boot": true,
-    "sound_start": true,
-    "sound_stop": true,
+    "sound_start": false,
+    "sound_stop": false,
     "sound_done": true,
     "sound_error": true,
     "push_to_talk": false,
@@ -18,8 +18,8 @@
     "selected_mic": "Microsoft Sound Mapper - Input",
     "ui": {
         "settings_position": {
-            "x": 33,
-            "y": 367
+            "x": 38,
+            "y": 212
         },
         "pill_position": {
             "x": 5,

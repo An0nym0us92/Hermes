@@ -1,30 +1,9 @@
 [
     {
-        "timestamp": "2026-03-04T19:12:54.151870",
-        "duration_sec": 147.56,
-        "word_count": 307,
-        "wpm": 124.83,
-        "text": "Okay, so now I'm testing this feature and let me open the settings so that I can see  whether it was updated live or not.  And we can see the where and now it has four things, these words today, recordings today,  session words, average words per minute.  Now as I am talking it is not updating and let us see configuration again we have  a microphone, model size, compute model, popup is coming, that's fine.  And compute type is entered, beam size three, key block transfer is there, the buttons are  working, the placeholders, and yeah in home those config settings that you are telling  will be there are not there.  The sound is as it is, the history of NRT is achievable, that's nice.  And yeah, the thing is getting copied, maybe I guess let me see whether it's not copied  or not.  Yeah, it is getting copied.  And I think we should add an option to open the history also, let's say adding a right  click menu, so that we can open it and maybe do slide changes there.  Maybe something like that, maybe you are able to get what I'm trying to say.  And currently it is not wrapping, that's one issue.  I think this horizontal slider is not useful because no one's horizontal slides that much.  So the text should wrap and if there are long distance it will cover the entire space.  So instead, there should be like three to four lines of text of one conversation visible  and so on, so on, so that you can identify which conversation is which and it should  be clear, distinguishable, like they should not overlap.  So some gap should be there, the search is fine, the copy is running, right, clear history  is also working fine.  Yeah, so let's go ahead.  And now."
-    },
-    {
-        "timestamp": "2026-03-04T19:21:27.906659",
-        "duration_sec": 28.51,
-        "word_count": 15,
-        "wpm": 31.57,
-        "text": "So, yeah, the thing works great, the search is great, the history is getting saved."
-    },
-    {
-        "timestamp": "2026-03-04T19:23:35.192927",
-        "duration_sec": 115.34,
-        "word_count": 234,
-        "wpm": 121.73,
-        "text": "Most importantly, I can edit the settings code, small editing panel that you provided.  Yeah, I can clear I can copy that you text.  So this is this point this is very good.  I love version one.  This is love it.  We can I guess close the history and then sound.  Yeah, so I guess can we add anything to sound or these are only it.  And config config is done.  Nothing more.  One thing I wanted to say that we are giving like a drop down right or keep last transcripts.  Can we make it like keep last, then the small form for whatever placeholder in which we can type the numbers.  Or we can like, like the numbers and then transcripts, like it was there in the screenshot, like the small design change.  Is that possible?  If not, then tell me will not complicated.  And then home.  Yeah, home is working fine.  So I guess your group of your functionally done.  What do you say.  And yeah, the UI is last and you are talking about single instance protection.  I explain to you what is that and let's start the profiling.  Yeah, we should do that.  The model should load quickly and everything else can be easily loaded or whatever that later learning is called.  So let's complete everything now wrap up and then UI.  I will do after that we're done."
-    },
-    {
-        "timestamp": "2026-03-04T19:28:28.897692",
-        "duration_sec": 43.59,
-        "word_count": 81,
-        "wpm": 111.51,
-        "text": "Whatever files you want ask me I will give you the files and then we can give me the  complete code and the thing you are saying regarding  what we were asking for the files I can give you that files and yeah to see this the controls  are uncovering the transcripts so maybe we need to add some good space in there so  look into it and tell me which files you want I will give them all the files."
+        "timestamp": "2026-03-05T15:49:34.521219",
+        "duration_sec": 8.23,
+        "word_count": 13,
+        "wpm": 94.75,
+        "text": "This is the base working fine. The cursor is currently not at place."
     }
 ]

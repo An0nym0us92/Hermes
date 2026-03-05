@@ -1,5 +1,6 @@
 import sys
 from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import QSharedMemory
 
 from hermes.config import Config
 from hermes.audio import AudioRecorder
@@ -10,15 +11,22 @@ from hermes.ui.tray import HermesTray
 from hermes.sound import play_sound
 from hermes.ui.pill import HermesPill
 from hermes.ui.bridge import EngineBridge
+import time
+start = time.time()
 
 
 def main():
+    shared_memory = QSharedMemory("HermesSingleton")
+    if not shared_memory.create(1):
+        print("Hermes already running.")
+        sys.exit(0)
+
     config = Config()
     recorder = AudioRecorder()
     transcriber = Transcriber(config)
 
     transcriber.load_model()
-    play_sound("done")
+    print("Model load time:", round(time.time() - start, 2), "seconds")
     transcriber.start()
 
     engine = HermesApp(recorder, transcriber, config)
