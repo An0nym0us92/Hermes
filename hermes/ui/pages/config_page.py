@@ -6,7 +6,8 @@ from PySide6.QtWidgets import (
     QFrame,
     QComboBox,
     QSlider,
-    QSpinBox
+    QSpinBox,
+    QMessageBox
 )
 
 from PySide6.QtCore import Qt
@@ -75,7 +76,13 @@ class ConfigPage(QWidget):
 
         self.beam_value = QLabel(str(self.config.get("beam_size")))
 
-        self.beam_slider.valueChanged.connect(self.update_beam)
+        # update label live
+        self.beam_slider.valueChanged.connect(
+            lambda v: self.beam_value.setText(str(v))
+        )
+
+        # write to config only when slider released
+        self.beam_slider.sliderReleased.connect(self.update_beam)
 
         main.addLayout(self.beam_row())
 
@@ -160,22 +167,65 @@ class ConfigPage(QWidget):
 
     def update_model(self, value):
 
+        current = self.config.get("model_size")
+
+        if value == current:
+            return
+
         self.config.set("model_size", value)
         self.config.save()
 
+        self.restart_warning()
+
     def update_compute(self, value):
+
+        current = self.config.get("compute_type")
+
+        if value == current:
+            return
 
         self.config.set("compute_type", value)
         self.config.save()
 
-    def update_beam(self, value):
+        self.restart_warning()
 
-        self.beam_value.setText(str(value))
+    def update_beam(self):
+
+        value = self.beam_slider.value()
+
+        current = self.config.get("beam_size")
+
+        if value == current:
+            return
 
         self.config.set("beam_size", value)
         self.config.save()
+
+        self.restart_warning()
 
     def update_history(self, value):
 
         self.config.set("history_limit", value)
         self.config.save()
+
+    # ==========================================
+    # RESTART WARNING POPUP
+    # ==========================================
+
+    def restart_warning(self):
+
+        msg = QMessageBox(self)
+
+        msg.setWindowTitle("Restart Required")
+
+        msg.setText(
+            "Changes to the model settings require restarting Hermes."
+        )
+
+        msg.setInformativeText(
+            "Please restart Hermes for the new settings to take effect."
+        )
+
+        msg.setIcon(QMessageBox.Information)
+
+        msg.exec()

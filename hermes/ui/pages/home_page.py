@@ -16,6 +16,9 @@ class HomePage(QWidget):
 
         self.engine = engine
 
+        # Listen to engine state changes
+        self.engine.add_state_listener(self.on_engine_state)
+
         main = QVBoxLayout(self)
         main.setContentsMargins(40, 32, 40, 32)
         main.setSpacing(40)
@@ -29,7 +32,7 @@ class HomePage(QWidget):
         main.addWidget(title)
 
         # ======================
-        # SESSION SECTION
+        # SESSION
         # ======================
 
         session_header = QHBoxLayout()
@@ -61,7 +64,7 @@ class HomePage(QWidget):
         main.addLayout(session_row)
 
         # ======================
-        # TODAY SECTION
+        # TODAY
         # ======================
 
         today_header = QHBoxLayout()
@@ -94,25 +97,31 @@ class HomePage(QWidget):
 
         main.addStretch()
 
-        # initial update
         self.refresh()
 
-    # ======================================================
-    # REFRESH STATS FROM ENGINE
-    # ======================================================
+    # --------------------------------------------------
+
+    def on_engine_state(self, state):
+        """
+        Called whenever Hermes state changes.
+        When transcription finishes, refresh stats.
+        """
+
+        if state == "IDLE":
+            self.refresh()
+
+    # --------------------------------------------------
 
     def refresh(self):
 
         session = self.engine.get_session_stats()
         today = self.engine.get_today_stats()
 
-        # Session metrics
         self.session_recordings.set_value(session["recordings"])
         self.session_words.set_value(session["words"])
         self.session_wpm.set_value(session["avg_wpm"])
         self.session_time.set_value(session["duration_sec"])
 
-        # Today metrics
         self.today_recordings.set_value(today["recordings"])
         self.today_words.set_value(today["words"])
         self.today_wpm.set_value(today["avg_wpm"])

@@ -84,6 +84,9 @@ class Config:
         """
         Generic configuration setter.
         """
+        if key not in self.data:
+            print(f"[Config] Unknown key ignored: {key}")
+            return
 
         self.data[key] = value
         self.save()
