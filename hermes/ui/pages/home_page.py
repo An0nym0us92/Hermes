@@ -11,8 +11,10 @@ from hermes.ui.components.metric_card import MetricCard
 
 class HomePage(QWidget):
 
-    def __init__(self):
+    def __init__(self, engine):
         super().__init__()
+
+        self.engine = engine
 
         main = QVBoxLayout(self)
         main.setContentsMargins(40, 32, 40, 32)
@@ -91,3 +93,27 @@ class HomePage(QWidget):
         main.addLayout(today_row)
 
         main.addStretch()
+
+        # initial update
+        self.refresh()
+
+    # ======================================================
+    # REFRESH STATS FROM ENGINE
+    # ======================================================
+
+    def refresh(self):
+
+        session = self.engine.get_session_stats()
+        today = self.engine.get_today_stats()
+
+        # Session metrics
+        self.session_recordings.set_value(session["recordings"])
+        self.session_words.set_value(session["words"])
+        self.session_wpm.set_value(session["avg_wpm"])
+        self.session_time.set_value(session["duration_sec"])
+
+        # Today metrics
+        self.today_recordings.set_value(today["recordings"])
+        self.today_words.set_value(today["words"])
+        self.today_wpm.set_value(today["avg_wpm"])
+        self.today_time.set_value(today["duration_sec"])

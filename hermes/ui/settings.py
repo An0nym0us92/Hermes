@@ -44,7 +44,7 @@ class SettingsWindow(QWidget):
         # PAGE STACK
         self.stack = QStackedWidget()
 
-        self.home_page = HomePage()
+        self.home_page = HomePage(self.engine)
         self.config_page = ConfigPage(self.config)
 
         self.stack.addWidget(self.home_page)
@@ -61,7 +61,11 @@ class SettingsWindow(QWidget):
         self.show_home()
 
     def show_home(self):
+
         self.stack.setCurrentWidget(self.home_page)
+
+        # refresh metrics every time Home opens
+        self.home_page.refresh()
 
     def show_config(self):
         self.stack.setCurrentWidget(self.config_page)
