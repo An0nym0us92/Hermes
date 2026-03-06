@@ -6,8 +6,7 @@ from PySide6.QtWidgets import (
     QFrame,
     QComboBox,
     QSlider,
-    QSpinBox,
-    QMessageBox
+    QSpinBox
 )
 
 from PySide6.QtCore import Qt
@@ -19,17 +18,14 @@ class ConfigPage(QWidget):
         super().__init__()
 
         self.config = config
-        self.restart_warning_shown = False
 
         main = QVBoxLayout(self)
-
-        # extra space so header never clips text
         main.setContentsMargins(40, 45, 40, 30)
         main.setSpacing(25)
 
-        # =====================================================
+        # =========================
         # MODEL SETTINGS
-        # =====================================================
+        # =========================
 
         title = QLabel("Model Settings")
         title.setObjectName("PageTitle")
@@ -42,27 +38,36 @@ class ConfigPage(QWidget):
         main.addWidget(title)
         main.addWidget(subtitle)
 
+        # -------------------------
         # Model Size
+        # -------------------------
+
         self.model_combo = QComboBox()
         self.model_combo.addItems(["tiny", "base", "small", "medium", "large"])
         self.model_combo.setCurrentText(self.config.get("model_size"))
         self.model_combo.setFixedWidth(220)
 
-        self.model_combo.currentIndexChanged.connect(self.show_restart_warning)
+        self.model_combo.currentTextChanged.connect(self.update_model)
 
         main.addLayout(self.row("Model Size", self.model_combo))
 
+        # -------------------------
         # Compute Type
+        # -------------------------
+
         self.compute_combo = QComboBox()
         self.compute_combo.addItems(["int8", "float16", "float32"])
         self.compute_combo.setCurrentText(self.config.get("compute_type"))
         self.compute_combo.setFixedWidth(220)
 
-        self.compute_combo.currentIndexChanged.connect(self.show_restart_warning)
+        self.compute_combo.currentTextChanged.connect(self.update_compute)
 
         main.addLayout(self.row("Compute Type", self.compute_combo))
 
+        # -------------------------
         # Beam Size
+        # -------------------------
+
         self.beam_slider = QSlider(Qt.Horizontal)
         self.beam_slider.setRange(1, 5)
         self.beam_slider.setValue(self.config.get("beam_size"))
@@ -70,19 +75,15 @@ class ConfigPage(QWidget):
 
         self.beam_value = QLabel(str(self.config.get("beam_size")))
 
-        self.beam_slider.valueChanged.connect(
-            lambda v: self.beam_value.setText(str(v))
-        )
-
-        self.beam_slider.valueChanged.connect(self.show_restart_warning)
+        self.beam_slider.valueChanged.connect(self.update_beam)
 
         main.addLayout(self.beam_row())
 
         main.addWidget(self.divider())
 
-        # =====================================================
+        # =========================
         # HISTORY SETTINGS
-        # =====================================================
+        # =========================
 
         history_title = QLabel("History Settings")
         history_title.setObjectName("SectionLabel")
@@ -98,18 +99,19 @@ class ConfigPage(QWidget):
         self.history_spin.setValue(self.config.get("history_limit"))
         self.history_spin.setFixedWidth(80)
 
+        self.history_spin.valueChanged.connect(self.update_history)
+
         main.addLayout(self.history_row())
 
         main.addStretch()
 
-    # =====================================================
-    # ROW BUILDERS
-    # =====================================================
+    # ==========================================
+    # UI HELPERS
+    # ==========================================
 
     def row(self, text, widget):
 
         layout = QHBoxLayout()
-
         label = QLabel(text)
 
         layout.addWidget(label)
@@ -121,7 +123,6 @@ class ConfigPage(QWidget):
     def beam_row(self):
 
         layout = QHBoxLayout()
-
         label = QLabel("Beam Size")
 
         layout.addWidget(label)
@@ -153,19 +154,28 @@ class ConfigPage(QWidget):
 
         return line
 
-    # =====================================================
-    # RESTART WARNING
-    # =====================================================
+    # ==========================================
+    # CONFIG UPDATE FUNCTIONS
+    # ==========================================
 
-    def show_restart_warning(self):
+    def update_model(self, value):
 
-        if self.restart_warning_shown:
-            return
+        self.config.set("model_size", value)
+        self.config.save()
 
-        self.restart_warning_shown = True
+    def update_compute(self, value):
 
-        msg = QMessageBox(self)
-        msg.setWindowTitle("Restart Required")
-        msg.setText("Changes to model settings require restarting Hermes.")
-        msg.setIcon(QMessageBox.Information)
-        msg.exec()
+        self.config.set("compute_type", value)
+        self.config.save()
+
+    def update_beam(self, value):
+
+        self.beam_value.setText(str(value))
+
+        self.config.set("beam_size", value)
+        self.config.save()
+
+    def update_history(self, value):
+
+        self.config.set("history_limit", value)
+        self.config.save()

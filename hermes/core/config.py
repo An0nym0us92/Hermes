@@ -80,6 +80,14 @@ class Config:
         """
         return self.data.get(key, default)
 
+    def set(self, key, value):
+        """
+        Generic configuration setter.
+        """
+
+        self.data[key] = value
+        self.save()
+
     def save(self):
         """
         Persist configuration to disk.
