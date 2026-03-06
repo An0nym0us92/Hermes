@@ -77,7 +77,7 @@ class ConfigPage(QWidget):
         # History
 
         history_title = QLabel("History Settings")
-        history_title.setObjectName("SectionLabel")
+        history_title.setObjectName("PageTitle")
 
         main.addWidget(history_title)
 

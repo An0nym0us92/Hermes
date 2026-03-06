@@ -15,19 +15,10 @@ class HomePage(QWidget):
         super().__init__()
 
         self.engine = engine
-        self.engine.add_state_listener(self.on_engine_state)
 
         main = QVBoxLayout(self)
-        main.setContentsMargins(40, 24, 40, 30)
-        main.setSpacing(28)
-
-        # ======================
-        # PAGE TITLE
-        # ======================
-
-        title = QLabel("Overview")
-        title.setObjectName("PageTitle")
-        main.addWidget(title)
+        main.setContentsMargins(40, 18, 40, 32)
+        main.setSpacing(32)
 
         # ======================
         # SESSION
@@ -36,7 +27,7 @@ class HomePage(QWidget):
         session_header = QHBoxLayout()
 
         session_label = QLabel("SESSION")
-        session_label.setObjectName("SectionLabel")
+        session_label.setObjectName("PageTitle")
 
         session_line = QFrame()
         session_line.setObjectName("SectionDivider")
@@ -68,7 +59,7 @@ class HomePage(QWidget):
         today_header = QHBoxLayout()
 
         today_label = QLabel("TODAY")
-        today_label.setObjectName("SectionLabel")
+        today_label.setObjectName("PageTitle")
 
         today_line = QFrame()
         today_line.setObjectName("SectionDivider")
@@ -94,13 +85,6 @@ class HomePage(QWidget):
         main.addLayout(today_row)
 
         main.addStretch()
-
-        self.refresh()
-
-    def on_engine_state(self, state):
-
-        if state == "IDLE":
-            self.refresh()
 
     def refresh(self):
 

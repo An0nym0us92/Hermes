@@ -17,10 +17,7 @@ QWidget {
 
 Sidebar {
     background-color: #121326;
-
-    /* stronger separator between sidebar and content */
     border-right: 1px solid #2f3465;
-
     padding-right: 4px;
 }
 
@@ -29,10 +26,11 @@ Sidebar {
 /* Sidebar title */
 
 #SidebarLogo {
-    font-size: 22px;
-    font-weight: bold;
-    color: #bd93f9;
-    padding-bottom: 12px;
+    font-size: 26px;        /* bigger */
+    font-weight: 700;       /* stronger */
+    color: #a06cff;         /* slightly darker purple */
+    letter-spacing: 1px;    /* gives it a logo feel */
+    padding-bottom: 16px;
 }
 
 
@@ -41,34 +39,21 @@ Sidebar {
    SIDEBAR BUTTONS
 ========================================================= */
 
-/* Default */
-
 #SidebarButton {
     background-color: transparent;
     border: none;
-
     text-align: left;
-
     padding: 10px 14px;
-
     border-radius: 10px;
-
-    color: #c9c9ff;
-
-    font-size: 14px;
-    font-weight: 500;
+    color: #a8b0ff;
+    font-size: 18px;
+    font-weight: 600;
 }
-
-
-/* Hover */
 
 #SidebarButton:hover {
     background-color: #6a13ec;
     color: #ffffff;
 }
-
-
-/* Click animation */
 
 #SidebarButton:pressed {
     background: qlineargradient(
@@ -77,63 +62,38 @@ Sidebar {
         stop:0 #6a13ec,
         stop:1 #9d4edd
     );
-
     color: #ffffff;
-
     border-radius: 10px;
 }
-
-
-/* ACTIVE PAGE */
 
 #SidebarButtonActive {
     background-color: #6a13ec;
     color: #ffffff;
-
     font-weight: 600;
-
     border-radius: 10px;
 }
 
 
 
 /* =========================================================
-   HEADER BAR
+   SIDEBAR SYSTEM STATUS
 ========================================================= */
 
-Header {
-    background-color: #12152c;
-
-    border-bottom: 1px solid #2b2f55;
+#SidebarStatusTitle {
+    font-size: 16px;
+    color: #8a8fbf;
+    letter-spacing: 1px;
+    margin-top: 12px;
 }
 
-
-
-/* System Status label */
-
-#StatusTitle {
-    font-size: 14px;
-    color: #a0a0ff;
-}
-
-
-
-/* Green dot */
-
-#StatusDot {
-    font-size: 22px;
+#SidebarStatusDot {
+    font-size: 20px;
     color: #50fa7b;
 }
 
-
-
-/* ACTIVE text */
-
-#SystemStatus {
-    font-size: 20px;
-
-    font-weight: bold;
-
+#SidebarStatusText {
+    font-size: 15px;
+    font-weight: 600;
     color: #50fa7b;
 }
 
@@ -145,10 +105,8 @@ Header {
 
 #PageTitle {
     font-size: 28px;
-
     font-weight: 600;
-
-    color: #9d4edd;
+    color: #bd93f9;
 }
 
 
@@ -159,9 +117,7 @@ Header {
 
 #SectionLabel {
     font-size: 26px;
-
     letter-spacing: 2px;
-
     color: #bd93f9;
 }
 
@@ -169,19 +125,17 @@ Header {
 
 /* =========================================================
    SECTION DIVIDER
-   (disabled as requested)
 ========================================================= */
 
 #SectionDivider {
     background-color: transparent;
-
     max-height: 0px;
     min-height: 0px;
 }
 
 
 
-/* Spacer (unused but safe to keep) */
+/* Spacer (unused but safe) */
 
 #SectionSpacer {
     background: transparent;
@@ -195,21 +149,13 @@ Header {
 
 #MetricCard {
     background-color: #1a1f3d;
-
     border-radius: 18px;
-
     border: 1px solid #2f3465;
-
     padding: 12px;
 }
 
-
-
-/* Hover glow */
-
 #MetricCard:hover {
     border: 1px solid #bd93f9;
-
     background-color: #1f2550;
 }
 
@@ -221,11 +167,8 @@ Header {
 
 #MetricLabel {
     background: transparent;
-
     color: #a8b0ff;
-
     font-size: 20px;
-
     font-weight: 600;
 }
 
@@ -237,11 +180,8 @@ Header {
 
 #MetricValue {
     background: transparent;
-
     font-size: 35px;
-
     font-weight: 700;
-
     color: #bd93f9;
 }
 
@@ -249,23 +189,16 @@ Header {
 
 /* =========================================================
    INPUT FIELDS
-   (Search bar / text fields)
 ========================================================= */
 
 QLineEdit,
 QTextEdit {
     background-color: #12152c;
-
     border: 1px solid #2f3465;
-
     border-radius: 8px;
-
     padding: 6px;
-
     color: #e6e6fa;
 }
-
-
 
 QLineEdit:focus,
 QTextEdit:focus {
@@ -276,24 +209,17 @@ QTextEdit:focus {
 
 /* =========================================================
    LIST WIDGET
-   (History transcript list)
 ========================================================= */
 
 QListWidget {
     background-color: #12152c;
-
     border: 1px solid #2f3465;
-
     border-radius: 8px;
 }
-
-
 
 QListWidget::item {
     padding: 6px;
 }
-
-
 
 QListWidget::item:selected {
     background-color: #2b1f54;
@@ -307,25 +233,16 @@ QListWidget::item:selected {
 
 QPushButton {
     background-color: #1a1f3d;
-
     border: 1px solid #2f3465;
-
     border-radius: 8px;
-
     padding: 6px 12px;
-
     color: #e6e6fa;
 }
 
-
-
 QPushButton:hover {
     border: 1px solid #6a13ec;
-
     background-color: #1f2550;
 }
-
-
 
 QPushButton:pressed {
     background-color: #2b1f54;
