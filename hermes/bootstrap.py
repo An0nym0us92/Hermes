@@ -92,7 +92,7 @@ class HermesBootstrap:
         # Load UI theme
         theme_path = Path(__file__).resolve().parent / "ui" / "theme.qss"
 
-        with open(theme_path, "r") as f:
+        with open(theme_path, "r", encoding="utf-8") as f:
             qt_app.setStyleSheet(f.read())
 
         self.initialize_ui(engine, config, qt_app)

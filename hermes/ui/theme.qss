@@ -1,26 +1,46 @@
+/* =========================================================
+   GLOBAL APPLICATION STYLE
+   Controls base colors, font, and background for all widgets
+========================================================= */
+
 QWidget {
-    background-color: #0f1221;
-    color: #e6e8f2;
+    background-color: #0b0f24;
+    color: #e6e6fa;
     font-family: "Segoe UI";
-    font-size: 13px;
+    font-size: 15px;
 }
 
-/* Sidebar */
+
+
+/* =========================================================
+   SIDEBAR PANEL
+   Left navigation column (Home / Config / Sound / History)
+========================================================= */
 
 Sidebar {
-    background-color: #14172a;
-    border-right: 1px solid #2a2e45;
+    background-color: #121326;
+    border-right: 1px solid #6a13ec;
+    padding-right: 4px;
 }
 
-/* Sidebar Logo */
+
+/* Sidebar title (HERMES logo text) */
 
 #SidebarLogo {
-    font-size: 16px;
+    font-size: 22px;
     font-weight: bold;
-    color: #ffffff;
+    color: #bd93f9;
+    padding-bottom: 12px;
 }
 
-/* Sidebar Buttons */
+
+
+/* =========================================================
+   SIDEBAR BUTTONS
+   Navigation buttons inside the sidebar
+========================================================= */
+
+/* Default button state */
 
 #SidebarButton {
     background-color: transparent;
@@ -28,71 +48,172 @@ Sidebar {
     text-align: left;
     padding: 10px 14px;
     border-radius: 10px;
-    color: #9aa0b5;
+    color: #c9c9ff;
+    font-size: 14px;
+    font-weight: 500;
 }
 
+
+/* Hover state */
+
 #SidebarButton:hover {
-    background-color: #2a1e4d;
+    background-color: #6a13ec;
     color: #ffffff;
 }
 
+
+/* Clicked state */
+
 #SidebarButton:pressed {
-    background-color: #ffffff;
-    color: #000000;
+    background: qlineargradient(
+        x1:0 y1:0, x2:1 y2:0,
+        stop:0 #6a13ec,
+        stop:1 #9d4edd
+    );
+    color: #ffffff;
+    border-radius: 6px;
 }
 
-/* Header */
+
+/* Active page indicator */
+
+#SidebarButtonActive {
+    background-color: #2b1f54;
+    color: #bd93f9;
+    font-weight: 600;
+}
+
+
+
+/* =========================================================
+   HEADER BAR
+   Top section containing System Status
+========================================================= */
 
 Header {
-    background-color: #171a2b;
-    border-bottom: 1px solid #2a2e45;
+    background-color: #12152c;
+    border-bottom: 1px solid #2b2f55;
 }
+
+
+/* "System Status" label */
 
 #StatusTitle {
-    font-size: 11px;
-    color: #9aa0b5;
+    font-size: 14px;
+    color: #a0a0ff;
 }
+
+
+/* Status dot (●) */
+
+#StatusDot {
+    font-size: 22px;      /* increased size */
+    color: #50fa7b;       /* green active indicator */
+}
+
+
+/* ACTIVE text */
 
 #SystemStatus {
-    font-size: 14px;
-    font-weight: 600;
-    color: #3ddc97;
+    font-size: 20px;      /* increased size */
+    font-weight: bold;
+    color: #50fa7b;       /* green active status */
 }
 
-/* Page Title */
+
+
+/* =========================================================
+   PAGE TITLE
+   "Overview" text at the top of the home page
+========================================================= */
 
 #PageTitle {
-    font-size: 22px;
+    font-size: 28px;
     font-weight: 600;
+    color: #9d4edd;
 }
 
-/* Section Labels */
+
+
+/* =========================================================
+   SECTION LABELS
+   Titles like SESSION and TODAY
+========================================================= */
 
 #SectionLabel {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #7c4dff;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #bd93f9;
 }
 
-/* Metric Cards */
+
+
+/* =========================================================
+   SECTION DIVIDER
+   Horizontal line beside section titles
+   (DISABLED as requested to remove purple separator)
+========================================================= */
+
+#SectionDivider {
+    background-color: transparent;   /* removed visible line */
+    max-height: 0px;
+    min-height: 0px;
+}
+
+
+
+/* Spacer element (currently unused but kept for safety) */
+
+#SectionSpacer {
+    background: transparent;
+}
+
+
+
+/* =========================================================
+   METRIC CARDS
+   Cards containing stats like Recordings / Words / WPM
+========================================================= */
 
 #MetricCard {
-    background-color: #1e2238;
-    border-radius: 14px;
-    border: 1px solid #2a2e45;
-    padding: 2px;
+    background-color: #1a1f3d;
+    border-radius: 18px;
+    border: 1px solid #2f3465;
+    padding: 10px;
 }
+
+
+/* Card hover glow */
+
+#MetricCard:hover {
+    border: 1px solid #bd93f9;
+    background-color: #1f2550;
+}
+
+
+
+/* =========================================================
+   CARD LABEL
+   Text labels like "Recordings", "Words"
+========================================================= */
 
 #MetricLabel {
     background: transparent;
-    color: #9aa0b5;
-    font-size: 11px;
-    letter-spacing: 1px;
+    color: #a8b0ff;
+    font-size: 20px;
+    font-weight: 600;
 }
+
+
+
+/* =========================================================
+   CARD VALUE
+   Large numbers shown inside cards
+========================================================= */
 
 #MetricValue {
     background: transparent;
-    font-size: 28px;
-    font-weight: 600;
-    color: #ffffff;
+    font-size: 35px;
+    font-weight: 700;
+    color: #bd93f9;
 }

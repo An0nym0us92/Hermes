@@ -1,4 +1,5 @@
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
+from PySide6.QtCore import Qt
 
 
 class MetricCard(QWidget):
@@ -7,20 +8,19 @@ class MetricCard(QWidget):
         super().__init__()
 
         self.setObjectName("MetricCard")
+        self.setMinimumHeight(110)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(18, 14, 18, 14)
+        layout.setContentsMargins(20, 18, 20, 18)
         layout.setSpacing(6)
 
         self.label = QLabel(label_text)
         self.label.setObjectName("MetricLabel")
+        self.label.setAlignment(Qt.AlignCenter)
 
         self.value = QLabel("0")
         self.value.setObjectName("MetricValue")
-
-        # CRITICAL FIX — prevents the black placeholder bars
-        self.label.setStyleSheet("background: transparent;")
-        self.value.setStyleSheet("background: transparent;")
+        self.value.setAlignment(Qt.AlignCenter)
 
         layout.addWidget(self.label)
         layout.addWidget(self.value)

@@ -301,3 +301,7 @@ Principles:
 * Stable architecture before feature expansion
 
 Hermes is designed to behave like a **system utility**, not a large application.
+
+
+
+fucked requirements.txt regenerate iit

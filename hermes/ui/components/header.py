@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel
 
 
 class Header(QWidget):
@@ -7,17 +7,29 @@ class Header(QWidget):
         super().__init__()
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 8, 24, 8)
-        layout.setSpacing(2)
+        layout.setContentsMargins(24, 10, 24, 10)
+        layout.setSpacing(4)
 
+        # Title
         self.title = QLabel("System Status")
         self.title.setObjectName("StatusTitle")
 
-        self.status = QLabel("● ACTIVE")
+        # Status row
+        status_row = QHBoxLayout()
+        status_row.setSpacing(6)
+
+        self.dot = QLabel("●")
+        self.dot.setObjectName("StatusDot")
+
+        self.status = QLabel("ACTIVE")
         self.status.setObjectName("SystemStatus")
 
+        status_row.addWidget(self.dot)
+        status_row.addWidget(self.status)
+        status_row.addStretch()
+
         layout.addWidget(self.title)
-        layout.addWidget(self.status)
+        layout.addLayout(status_row)
 
     def set_status(self, text):
         self.status.setText(text)
