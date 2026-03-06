@@ -15,13 +15,11 @@ class HomePage(QWidget):
         super().__init__()
 
         self.engine = engine
-
-        # Listen to engine state changes
         self.engine.add_state_listener(self.on_engine_state)
 
         main = QVBoxLayout(self)
-        main.setContentsMargins(40, 32, 40, 32)
-        main.setSpacing(40)
+        main.setContentsMargins(40, 24, 40, 30)
+        main.setSpacing(28)
 
         # ======================
         # PAGE TITLE
@@ -99,18 +97,10 @@ class HomePage(QWidget):
 
         self.refresh()
 
-    # --------------------------------------------------
-
     def on_engine_state(self, state):
-        """
-        Called whenever Hermes state changes.
-        When transcription finishes, refresh stats.
-        """
 
         if state == "IDLE":
             self.refresh()
-
-    # --------------------------------------------------
 
     def refresh(self):
 

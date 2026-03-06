@@ -23,7 +23,7 @@ class HistoryPage(QWidget):
         self.history = history_manager
 
         main = QVBoxLayout(self)
-        main.setContentsMargins(40, 20, 40, 20)   # moved content UP
+        main.setContentsMargins(40, 24, 40, 30)
         main.setSpacing(16)
 
         # =========================
@@ -49,27 +49,25 @@ class HistoryPage(QWidget):
         # =========================
 
         self.list_widget = QListWidget()
-        self.list_widget.setMinimumHeight(170)
         self.list_widget.currentItemChanged.connect(
             self.load_selected_transcript
         )
 
-        main.addWidget(self.list_widget)
+        main.addWidget(self.list_widget, 1)
 
         # =========================
         # EDITOR
         # =========================
 
         self.editor = QTextEdit()
-        self.editor.setMinimumHeight(170)
 
-        main.addWidget(self.editor)
+        main.addWidget(self.editor, 2)
 
         # =========================
         # ACTION BUTTONS
         # =========================
 
-        buttons = QHBoxLayout()
+        actions = QHBoxLayout()
 
         self.copy_btn = QPushButton("Copy Text")
         self.copy_btn.clicked.connect(self.copy_text)
@@ -77,21 +75,17 @@ class HistoryPage(QWidget):
         self.delete_btn = QPushButton("Delete Selected")
         self.delete_btn.clicked.connect(self.delete_selected)
 
-        self.clear_btn = QPushButton("Clear All History")
+        self.clear_btn = QPushButton("Clear History")
         self.clear_btn.clicked.connect(self.clear_history)
 
-        buttons.addWidget(self.copy_btn)
-        buttons.addWidget(self.delete_btn)
-        buttons.addStretch()
-        buttons.addWidget(self.clear_btn)
+        actions.addWidget(self.copy_btn)
+        actions.addWidget(self.delete_btn)
+        actions.addStretch()
+        actions.addWidget(self.clear_btn)
 
-        main.addLayout(buttons)
+        main.addLayout(actions)
 
         self.refresh()
-
-    # ====================================
-    # LOAD HISTORY
-    # ====================================
 
     def refresh(self):
 
@@ -101,22 +95,15 @@ class HistoryPage(QWidget):
 
         for entry in reversed(entries):
 
-            timestamp = entry["timestamp"]
-            text = entry["text"]
-
-            preview = text[:90].replace("\n", " ")
+            preview = entry["text"][:80].replace("\n", " ")
 
             item = QListWidgetItem(
-                f"{timestamp}\n{preview}"
+                f"{entry['timestamp']}\n{preview}"
             )
 
             item.setData(Qt.UserRole, entry)
 
             self.list_widget.addItem(item)
-
-    # ====================================
-    # SEARCH
-    # ====================================
 
     def filter_history(self, text):
 
@@ -126,13 +113,7 @@ class HistoryPage(QWidget):
 
             item = self.list_widget.item(i)
 
-            visible = text in item.text().lower()
-
-            item.setHidden(not visible)
-
-    # ====================================
-    # LOAD SELECTED
-    # ====================================
+            item.setHidden(text not in item.text().lower())
 
     def load_selected_transcript(self, item):
 
@@ -143,20 +124,12 @@ class HistoryPage(QWidget):
 
         self.editor.setPlainText(entry["text"])
 
-    # ====================================
-    # COPY TEXT
-    # ====================================
-
     def copy_text(self):
 
         text = self.editor.toPlainText()
 
         if text:
             pyperclip.copy(text)
-
-    # ====================================
-    # DELETE SINGLE
-    # ====================================
 
     def delete_selected(self):
 
@@ -165,14 +138,14 @@ class HistoryPage(QWidget):
         if not item:
             return
 
-        reply = QMessageBox.question(
+        confirm = QMessageBox.question(
             self,
             "Delete Transcript",
             "Delete this transcript?",
             QMessageBox.Yes | QMessageBox.No
         )
 
-        if reply != QMessageBox.Yes:
+        if confirm != QMessageBox.Yes:
             return
 
         entry = item.data(Qt.UserRole)
@@ -182,20 +155,16 @@ class HistoryPage(QWidget):
         self.refresh()
         self.editor.clear()
 
-    # ====================================
-    # CLEAR HISTORY
-    # ====================================
-
     def clear_history(self):
 
-        reply = QMessageBox.warning(
+        confirm = QMessageBox.warning(
             self,
             "Clear History",
-            "This will permanently delete ALL transcripts.\n\nContinue?",
+            "Delete ALL transcripts?",
             QMessageBox.Yes | QMessageBox.No
         )
 
-        if reply != QMessageBox.Yes:
+        if confirm != QMessageBox.Yes:
             return
 
         self.history.clear()

@@ -59,13 +59,11 @@ class SettingsWindow(QWidget):
 
         self.stack = QStackedWidget()
 
-        # PAGES
         self.home_page = HomePage(self.engine)
         self.config_page = ConfigPage(self.config)
         self.sound_page = SoundPage(self.config)
         self.history_page = HistoryPage(self.engine.history)
 
-        # ADD TO STACK
         self.stack.addWidget(self.home_page)
         self.stack.addWidget(self.config_page)
         self.stack.addWidget(self.sound_page)
@@ -87,40 +85,67 @@ class SettingsWindow(QWidget):
         # open Home by default
         self.show_home()
 
-    # ---------------------------------
+    # --------------------------------------------------
+
+    def set_active_button(self, active_button):
+
+        buttons = [
+            self.sidebar.home_btn,
+            self.sidebar.config_btn,
+            self.sidebar.sound_btn,
+            self.sidebar.history_btn
+        ]
+
+        for btn in buttons:
+
+            if btn == active_button:
+                btn.setObjectName("SidebarButtonActive")
+            else:
+                btn.setObjectName("SidebarButton")
+
+            # refresh QSS style
+            btn.style().unpolish(btn)
+            btn.style().polish(btn)
+
+    # --------------------------------------------------
 
     def show_home(self):
 
         self.stack.setCurrentWidget(self.home_page)
 
-        # refresh statistics every time
+        self.set_active_button(self.sidebar.home_btn)
+
         self.home_page.refresh()
 
-    # ---------------------------------
+    # --------------------------------------------------
 
     def show_config(self):
 
         self.stack.setCurrentWidget(self.config_page)
 
-    # ---------------------------------
+        self.set_active_button(self.sidebar.config_btn)
+
+    # --------------------------------------------------
 
     def show_sound(self):
 
         self.stack.setCurrentWidget(self.sound_page)
 
-    # ---------------------------------
+        self.set_active_button(self.sidebar.sound_btn)
+
+    # --------------------------------------------------
 
     def show_history(self):
 
         self.stack.setCurrentWidget(self.history_page)
 
-        # reload history list
+        self.set_active_button(self.sidebar.history_btn)
+
         self.history_page.refresh()
 
-    # ---------------------------------
+    # --------------------------------------------------
 
     def closeEvent(self, event):
 
-        # hide instead of closing so tray continues running
         event.ignore()
         self.hide()

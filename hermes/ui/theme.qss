@@ -1,6 +1,5 @@
 /* =========================================================
    GLOBAL APPLICATION STYLE
-   Controls base colors, font, and background for all widgets
 ========================================================= */
 
 QWidget {
@@ -14,17 +13,20 @@ QWidget {
 
 /* =========================================================
    SIDEBAR PANEL
-   Left navigation column (Home / Config / Sound / History)
 ========================================================= */
 
 Sidebar {
     background-color: #121326;
-    border-right: 1px solid #6a13ec;
+
+    /* stronger separator between sidebar and content */
+    border-right: 1px solid #2f3465;
+
     padding-right: 4px;
 }
 
 
-/* Sidebar title (HERMES logo text) */
+
+/* Sidebar title */
 
 #SidebarLogo {
     font-size: 22px;
@@ -37,24 +39,28 @@ Sidebar {
 
 /* =========================================================
    SIDEBAR BUTTONS
-   Navigation buttons inside the sidebar
 ========================================================= */
 
-/* Default button state */
+/* Default */
 
 #SidebarButton {
     background-color: transparent;
     border: none;
+
     text-align: left;
+
     padding: 10px 14px;
+
     border-radius: 10px;
+
     color: #c9c9ff;
+
     font-size: 14px;
     font-weight: 500;
 }
 
 
-/* Hover state */
+/* Hover */
 
 #SidebarButton:hover {
     background-color: #6a13ec;
@@ -62,41 +68,48 @@ Sidebar {
 }
 
 
-/* Clicked state */
+/* Click animation */
 
 #SidebarButton:pressed {
     background: qlineargradient(
-        x1:0 y1:0, x2:1 y2:0,
+        x1:0 y1:0,
+        x2:1 y2:0,
         stop:0 #6a13ec,
         stop:1 #9d4edd
     );
+
     color: #ffffff;
-    border-radius: 6px;
+
+    border-radius: 10px;
 }
 
 
-/* Active page indicator */
+/* ACTIVE PAGE */
 
 #SidebarButtonActive {
-    background-color: #2b1f54;
-    color: #bd93f9;
+    background-color: #6a13ec;
+    color: #ffffff;
+
     font-weight: 600;
+
+    border-radius: 10px;
 }
 
 
 
 /* =========================================================
    HEADER BAR
-   Top section containing System Status
 ========================================================= */
 
 Header {
     background-color: #12152c;
+
     border-bottom: 1px solid #2b2f55;
 }
 
 
-/* "System Status" label */
+
+/* System Status label */
 
 #StatusTitle {
     font-size: 14px;
@@ -104,32 +117,37 @@ Header {
 }
 
 
-/* Status dot (●) */
+
+/* Green dot */
 
 #StatusDot {
-    font-size: 22px;      /* increased size */
-    color: #50fa7b;       /* green active indicator */
+    font-size: 22px;
+    color: #50fa7b;
 }
+
 
 
 /* ACTIVE text */
 
 #SystemStatus {
-    font-size: 20px;      /* increased size */
+    font-size: 20px;
+
     font-weight: bold;
-    color: #50fa7b;       /* green active status */
+
+    color: #50fa7b;
 }
 
 
 
 /* =========================================================
    PAGE TITLE
-   "Overview" text at the top of the home page
 ========================================================= */
 
 #PageTitle {
     font-size: 28px;
+
     font-weight: 600;
+
     color: #9d4edd;
 }
 
@@ -137,12 +155,13 @@ Header {
 
 /* =========================================================
    SECTION LABELS
-   Titles like SESSION and TODAY
 ========================================================= */
 
 #SectionLabel {
     font-size: 26px;
+
     letter-spacing: 2px;
+
     color: #bd93f9;
 }
 
@@ -150,19 +169,19 @@ Header {
 
 /* =========================================================
    SECTION DIVIDER
-   Horizontal line beside section titles
-   (DISABLED as requested to remove purple separator)
+   (disabled as requested)
 ========================================================= */
 
 #SectionDivider {
-    background-color: transparent;   /* removed visible line */
+    background-color: transparent;
+
     max-height: 0px;
     min-height: 0px;
 }
 
 
 
-/* Spacer element (currently unused but kept for safety) */
+/* Spacer (unused but safe to keep) */
 
 #SectionSpacer {
     background: transparent;
@@ -172,21 +191,25 @@ Header {
 
 /* =========================================================
    METRIC CARDS
-   Cards containing stats like Recordings / Words / WPM
 ========================================================= */
 
 #MetricCard {
     background-color: #1a1f3d;
+
     border-radius: 18px;
+
     border: 1px solid #2f3465;
-    padding: 10px;
+
+    padding: 12px;
 }
 
 
-/* Card hover glow */
+
+/* Hover glow */
 
 #MetricCard:hover {
     border: 1px solid #bd93f9;
+
     background-color: #1f2550;
 }
 
@@ -194,13 +217,15 @@ Header {
 
 /* =========================================================
    CARD LABEL
-   Text labels like "Recordings", "Words"
 ========================================================= */
 
 #MetricLabel {
     background: transparent;
+
     color: #a8b0ff;
+
     font-size: 20px;
+
     font-weight: 600;
 }
 
@@ -208,12 +233,100 @@ Header {
 
 /* =========================================================
    CARD VALUE
-   Large numbers shown inside cards
 ========================================================= */
 
 #MetricValue {
     background: transparent;
+
     font-size: 35px;
+
     font-weight: 700;
+
     color: #bd93f9;
+}
+
+
+
+/* =========================================================
+   INPUT FIELDS
+   (Search bar / text fields)
+========================================================= */
+
+QLineEdit,
+QTextEdit {
+    background-color: #12152c;
+
+    border: 1px solid #2f3465;
+
+    border-radius: 8px;
+
+    padding: 6px;
+
+    color: #e6e6fa;
+}
+
+
+
+QLineEdit:focus,
+QTextEdit:focus {
+    border: 1px solid #6a13ec;
+}
+
+
+
+/* =========================================================
+   LIST WIDGET
+   (History transcript list)
+========================================================= */
+
+QListWidget {
+    background-color: #12152c;
+
+    border: 1px solid #2f3465;
+
+    border-radius: 8px;
+}
+
+
+
+QListWidget::item {
+    padding: 6px;
+}
+
+
+
+QListWidget::item:selected {
+    background-color: #2b1f54;
+}
+
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+QPushButton {
+    background-color: #1a1f3d;
+
+    border: 1px solid #2f3465;
+
+    border-radius: 8px;
+
+    padding: 6px 12px;
+
+    color: #e6e6fa;
+}
+
+
+
+QPushButton:hover {
+    border: 1px solid #6a13ec;
+
+    background-color: #1f2550;
+}
+
+
+
+QPushButton:pressed {
+    background-color: #2b1f54;
 }

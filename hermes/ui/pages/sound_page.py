@@ -18,8 +18,8 @@ class SoundPage(QWidget):
         self.config = config
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(40, 30, 40, 30)
-        layout.setSpacing(16)
+        layout.setContentsMargins(40, 24, 40, 30)
+        layout.setSpacing(18)
 
         title = QLabel("Sound Settings")
         title.setObjectName("PageTitle")
